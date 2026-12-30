@@ -33,11 +33,23 @@ const ease = (x) => 1 - Math.pow(1 - x, 3);
 const range = (p, a, b) => clamp((p - a) / (b - a));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------- lazy images: load only on the side you're viewing, a little before they scroll into view ----------
+const lazyPending = new Set();
+const lazyWatch = (face) => new IntersectionObserver((entries, io) => entries.forEach((e) => {
+  if (!e.isIntersecting || face.classList.contains('off')) return;
+  io.unobserve(e.target); lazyPending.delete(e.target); e.target._load();
+}), { root: face, rootMargin: '120% 0px' });
+const lazyIO = { front: lazyWatch(document.getElementById('front')), back: lazyWatch(document.getElementById('back')) };
+const ioFor = (el) => (el.closest('#back') ? lazyIO.back : lazyIO.front);
+function lazy(el, load) { el._load = load; lazyPending.add(el); ioFor(el).observe(el); }
+function recheckLazy() { lazyPending.forEach((el) => { const io = ioFor(el); io.unobserve(el); io.observe(el); }); }
 function loadInto(ph) {
-  const src = ph.dataset.img; if (!src) return;
-  const im = new Image(); im.alt = ''; im.decoding = 'async';
-  im.onload = () => { ph.appendChild(im); ph.classList.add('has-img'); };
-  im.src = src;
+  const src = ph.dataset.img; if (!src || ph._load) return;
+  lazy(ph, () => {
+    const im = new Image(); im.alt = ''; im.decoding = 'async';
+    im.onload = () => { ph.appendChild(im); ph.classList.add('has-img'); };
+    im.src = src;
+  });
 }
 
 // ---------- build rails ----------
@@ -285,6 +297,7 @@ function setSide(b) {
   // iPhone Safari can ignore backface-visibility inside scrolling faces and show the hidden side mirrored,
   // so the side you're not on is fully hidden, not just turned away.
   $('#front').classList.toggle('off', b); $('#back').classList.toggle('off', !b);
+  recheckLazy();
   document.body.classList.toggle('on-back', b);
   document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, Data Science Specialist at GE Aerospace';
   $('meta[name="theme-color"]').content = b ? '#F3EFE8' : '#000000';
@@ -302,6 +315,7 @@ function flip() {
   scenes.globe?.setActive(true); scenes.bowl?.setActive(true);
   swapLabel(b);
   $('#front').classList.remove('off'); $('#back').classList.remove('off');
+  recheckLazy();
   const outgoing = b ? $('#front') : $('#back');
   if (!reduce) setTimeout(() => outgoing.classList.add('off'), 800);  // edge-on at the halfway point
   const done = () => {
@@ -353,7 +367,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230r'), import('./bowl.js?v=20261230r')])
+  Promise.all([import('./globe.js?v=20261230s'), import('./bowl.js?v=20261230s')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
@@ -370,7 +384,8 @@ fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : nu
   const thumbs = (g.places || []).filter((p) => p.thumb).slice(0, 49).map((p) => p.thumb);
   if (thumbs.length >= 14) {
     const cols = Array.from({ length: 7 }, (_, c) => thumbs.filter((_, i) => i % 7 === c));
-    $('#coverWall').innerHTML = cols.map((col) => `<div class="col">${[...col, ...col].map((t) => `<img src="${esc(t)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`).join('');
+    $('#coverWall').innerHTML = cols.map((col) => `<div class="col">${[...col, ...col].map((t) => `<img data-src="${esc(t)}" alt="" decoding="async">`).join('')}</div>`).join('');
+    $$('#coverWall img').forEach((img) => lazy(img, () => { img.src = img.dataset.src; }));
   }
   // guide
   const when = (p) => Date.parse(p.date) || 0;
