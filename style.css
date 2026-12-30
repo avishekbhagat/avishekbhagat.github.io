@@ -30,7 +30,7 @@ img{display:block}
 .back.t-dark{--bg:#161514;--fg:#F3EFE8;--mute:#a59d92;--line:rgba(243,239,232,.16)}
 
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;height:70px;margin-bottom:-70px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3.5vw,48px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top{position:sticky;top:0;height:70px;margin-bottom:-70px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3.5vw,48px);color:var(--fg);transition:color .6s var(--ease),background-color .6s var(--ease);pointer-events:none}
 .top a{pointer-events:auto}
 .who{font-weight:500;font-size:17px;letter-spacing:-.01em}.who.serif{font-size:24px}
 .top nav{display:flex;gap:28px;font-size:15px}
@@ -280,7 +280,6 @@ body.ready .stage::after{opacity:0}
 /* experience and education lists */
 .path .edu-h{margin-top:clamp(70px,10vw,130px)}
 .roles .skills{margin-top:8px;font-size:15px;color:var(--mute)}
-.front.t-light .top{mix-blend-mode:normal;color:#000}
 
 /* "What I do": all three panels fit across on wider screens */
 @media (min-width:900px){
@@ -322,3 +321,33 @@ body.ready .stage::after{opacity:0}
 .dock{left:auto;right:clamp(16px,2.5vw,32px);bottom:clamp(16px,2.5vw,28px);transform:translateY(160%)}
 body.ready .dock{transform:translateY(0)}
 @media (max-width:760px){.dock-btn{font-size:14px;padding:8px 16px 8px 8px}.dock-btn .coin{width:26px;height:26px}}
+
+/* ---------- Safari and phone polish ---------- */
+/* top bar over the full-screen photo: white with a soft shadow */
+.back.over-photo .top{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+/* brand list fills the column instead of sizing to its content */
+.brand-list{width:100%}
+@media (max-width:760px){
+  /* top bar gets a soft fade of the page colour so it never sits on top of text */
+  .top{background:linear-gradient(var(--bg) 55%,transparent);height:64px;margin-bottom:-64px}
+  .back.over-photo .top{background:none}
+  /* room for the switch pill at the bottom */
+  .face-in{padding-bottom:84px}
+  /* story: cards sit behind the words and stay quieter */
+  .story-line{z-index:3}
+  .fl{z-index:1}.fl .card{opacity:.55;transform:scale(.82);transform-origin:left top}
+  /* contact: the email address fits on one line, footer flows under the buttons */
+  .contact .btn{white-space:nowrap;font-size:14px;padding:0 20px;min-height:50px}
+  .foot{position:static;margin:48px 0 0}
+  .contact{padding-bottom:40px}
+  /* experience and education: dates above each role */
+  #f-path .roles li{grid-template-columns:1fr;gap:4px;padding:18px 0}
+  #f-path .yr{font-size:13px}
+  /* brands: one column */
+  .brand-list{grid-template-columns:1fr}
+  /* photo scene line clears the switch pill */
+  .plate-line{bottom:110px;font-size:40px}
+}
+/* same text rendering in Safari as in Chrome: no automatic text resizing on iPhone, no faux-bold serif */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-moz-osx-font-smoothing:grayscale;font-synthesis-weight:none}
