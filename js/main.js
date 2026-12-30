@@ -235,17 +235,18 @@ function backFrame() {
   bHero.style.transform = `translateY(${-hp * 120}px)`; bHero.style.opacity = 1 - hp * 1.3;
   scenes.bowl?.setScroll(hp);
   const p = sceneProg($('#b-plate'));
-  // soft iris: a feathered circle of light opens slowly from the centre; the photo settles from a gentle zoom.
-  // irisG trails the scroll position, so the opening glides instead of tracking every wheel tick.
-  const want = reduce ? 1 : smooth(range(p, 0, 0.72));
+  // focus pull: the photo fills the screen from the start, soft and slightly zoomed, and slowly comes into focus.
+  // irisG trails the scroll position, so it glides instead of tracking every wheel tick.
+  const want = reduce ? 1 : smooth(range(p, 0, 0.6));
   irisG += (want - irisG) * (reduce ? 1 : 0.06);
-  const g = irisG, full = Math.hypot(innerWidth, innerHeight) / 2;
-  const feather = 140 + 220 * (1 - g);                       // very soft edge that tightens as it opens
-  const r = 60 + g * (full + feather);
-  const mask = g > 0.999 ? 'none' : `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - feather).toFixed(0)}px, transparent ${r.toFixed(0)}px)`;
-  plateFrame.style.webkitMaskImage = plateFrame.style.maskImage = mask;
-  plateFrame.style.clipPath = 'none';
-  if (platePh) { platePh.style.transform = `scale(${(1.12 - g * 0.12).toFixed(4)})`; platePh.style.opacity = (0.55 + 0.45 * g).toFixed(3); }
+  const g = irisG;
+  plateFrame.style.clipPath = 'none'; plateFrame.style.webkitMaskImage = plateFrame.style.maskImage = 'none';
+  if (platePh) {
+    const blur = (1 - g) * 22;
+    platePh.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px) brightness(${(0.85 + 0.15 * g).toFixed(3)})` : 'none';
+    platePh.style.transform = `scale(${(1.08 - g * 0.08).toFixed(4)})`;
+    platePh.style.opacity = '1';
+  }
   plateShade.style.opacity = smooth(range(p, 0.5, 0.75)).toFixed(3);
   const lp = smooth(range(p, 0.55, 0.78)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 24}px)`;
   // slow parallax drift for the floating numbers
@@ -330,7 +331,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230j'), import('./bowl.js?v=20261230j')])
+  Promise.all([import('./globe.js?v=20261230k'), import('./bowl.js?v=20261230k')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);

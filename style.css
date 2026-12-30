@@ -89,8 +89,8 @@ h2.serif{letter-spacing:-.02em}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:13px;color:#cfcfcf}.chips .on{background:#fff;color:#000;border-color:#fff}
 
 /* back: plate scene */
-#b-plate{height:400vh}
-.plate-frame{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);border-radius:28px;overflow:hidden;will-change:mask-image;background:transparent}
+#b-plate{height:340vh}
+.plate-frame{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);border-radius:28px;overflow:hidden;background:#2a2622}
 .plate-frame .ph{position:absolute;inset:0}
 .plate-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 60%);opacity:0}
 .plate-line{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(28px,7vh,72px);margin:0;color:#fff;font-size:clamp(44px,6vw,96px);line-height:.95;opacity:0;transform:translateY(40px)}
@@ -307,7 +307,7 @@ body.ready .stage::after{opacity:0}
 
 /* camera iris ring that traces the opening */
 .iris-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 10px rgba(255,255,255,.08),inset 0 0 40px rgba(0,0,0,.35);pointer-events:none;z-index:2}
-#plateFrame > .ph{transform-origin:50% 45%;will-change:transform}
+#plateFrame > .ph{transform-origin:50% 45%;will-change:transform,filter}
 .plate-frame{border-radius:0}
 
 /* photo scene: one reel in front, two tucked behind and peeking out either side */
