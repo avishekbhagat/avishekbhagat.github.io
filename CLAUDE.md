@@ -6,7 +6,7 @@ This repo is public. **Never commit anything that could expose or weaken access 
 
 - The Instagram token lives only in the `IG_TOKEN` Actions secret. Scripts must never print it, write it to a file, or put it in a URL that gets logged.
 - The daily workflow uses only official GitHub actions (`actions/checkout`, `actions/setup-python`). Don't add third-party actions to a workflow that can read secrets.
-- Exception approved by Avishek on 30 Dec 2026: the public contact email (foodasylum70@gmail.com) and the WhatsApp chat link on the Food Asylum side may stay. Nothing else personal goes in.
+- Exception approved by Avishek on 30 Dec 2026: the public contact emails (foodasylum70@gmail.com on the Food Asylum side, avishekbhagat.aiml.07@gmail.com on the data science side) and the WhatsApp chat link on both sides may stay. Nothing else personal goes in.
 - Ask for the narrowest Instagram permissions that work (read-only basic profile and insights). Never request publishing, messaging or comment-management permissions.
 
 
