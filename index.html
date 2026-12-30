@@ -3,166 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avishek Bhagat, data scientist at GE Aerospace</title>
+<title>Avishek Bhagat, data scientist in finance at GE Aerospace</title>
 <meta name="description" content="Avishek Bhagat is a data scientist in finance at GE Aerospace in Bengaluru. Off the clock he runs Food Asylum (@foodasylum__).">
-<meta property="og:title" content="Avishek Bhagat, data scientist">
+<meta property="og:title" content="Avishek Bhagat, data scientist in finance">
 <meta property="og:description" content="Data scientist in finance at GE Aerospace. Flip the site over for Food Asylum.">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "lenis": "./vendor/lenis.mjs" } }</script>
 </head>
-<body>
+<body class="loading">
 
-<div class="stage" id="stage">
+<div class="stage">
   <div class="flipper" id="flipper">
 
-    <!-- ===================== FRONT: DATA SCIENTIST ===================== -->
-    <div class="face front" id="front" tabindex="-1">
-      <header class="bar">
-        <a class="who" href="#front-top">Avishek Bhagat</a>
-        <nav class="links" aria-label="Data science sections">
-          <a href="#work">Work</a>
-          <a href="#path">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="flip-btn" data-flip aria-label="Flip the site over to Food Asylum">
-          <span class="coin" aria-hidden="true"><i></i></span>Food Asylum
-        </button>
-      </header>
+    <!-- =================== FRONT: FINANCE DATA SCIENCE =================== -->
+    <div class="face front" id="front" data-base="dark">
+      <div class="face-in">
+        <header class="top">
+          <a class="who" href="#f-hero">Avishek Bhagat</a>
+          <nav aria-label="Data science sections"><a href="#f-work">Work</a><a href="#f-path">Experience</a><a href="#f-contact">Contact</a></nav>
+        </header>
 
-      <section class="hero" id="front-top">
-        <canvas id="globe" aria-label="A rotating globe showing flight routes from Bengaluru. Drag to spin it." role="img"></canvas>
-        <div class="hero-text">
-          <p class="where"><span class="pulse" aria-hidden="true"></span>Bengaluru, India</p>
-          <h1>Avishek<br>Bhagat</h1>
-          <p class="role">Data scientist in finance at GE Aerospace. I turn financial data into forecasts and decisions the business can act on.</p>
-          <div class="cta">
-            <a class="btn solid" href="#contact">Get in touch</a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/avishek-bhagat-4aa2402ab/">LinkedIn</a>
+        <section class="hero" id="f-hero">
+          <canvas id="globe" class="hero-canvas" role="img" aria-label="A slowly turning globe with flight routes leaving Bengaluru"></canvas>
+          <div class="hero-copy" id="fHeroCopy">
+            <h1 data-split>Avishek Bhagat</h1>
+            <p class="sub" data-reveal>Data scientist in finance at GE Aerospace.</p>
+            <div class="btns" data-reveal>
+              <a class="btn light" href="#f-contact">Get in touch</a>
+              <a class="btn line" href="https://www.linkedin.com/in/avishek-bhagat-4aa2402ab/">LinkedIn</a>
+            </div>
           </div>
-        </div>
-        <p class="drag-hint" aria-hidden="true">Drag the globe</p>
-      </section>
+          <div class="cue" aria-hidden="true"><span></span></div>
+        </section>
 
-      <section class="sec" id="work">
-        <h2>What I work on</h2>
-        <!-- EDIT: replace with your real projects -->
-        <div class="work">
-          <article class="job tilt">
-            <svg class="job-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 6v8M24 34v8M6 24h8M34 24h8"/><circle cx="24" cy="24" r="5"/></svg>
-            <h3>[Project one]</h3>
-            <p>[Two lines on the problem, what you built and what changed because of it.]</p>
-            <p class="tags">[Tool] [Tool] [Tool]</p>
-          </article>
-          <article class="job tilt">
-            <svg class="job-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L18 24 L26 30 L42 10"/><circle cx="18" cy="24" r="2.5"/><circle cx="26" cy="30" r="2.5"/><circle cx="42" cy="10" r="2.5"/></svg>
-            <h3>[Project two]</h3>
-            <p>[Two lines on the problem, what you built and what changed because of it.]</p>
-            <p class="tags">[Tool] [Tool] [Tool]</p>
-          </article>
-          <article class="job tilt">
-            <svg class="job-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M8 20h32M20 8v32"/></svg>
-            <h3>[Project three]</h3>
-            <p>[Two lines on the problem, what you built and what changed because of it.]</p>
-            <p class="tags">[Tool] [Tool] [Tool]</p>
-          </article>
-        </div>
-      </section>
+        <section class="scene" id="f-story" data-scene="story" aria-label="What I do">
+          <div class="pin">
+            <div class="story">
+              <p class="story-line">Every number in a business is a signal.</p>
+              <p class="story-line">Revenue, cost, cash and risk.</p>
+              <p class="story-line">I build the models that read them early,</p>
+              <p class="story-line">so decisions are made with foresight, not hindsight.</p>
+            </div>
+            <div class="floaters" aria-hidden="true">
+              <div class="fl fl-a"><div class="card">
+                <p class="card-h">Forecast vs actual</p>
+                <svg viewBox="0 0 220 110"><path class="band" d="M0 70 C40 60 70 40 110 46 S180 28 220 20 L220 52 C180 60 150 70 110 74 S40 92 0 96 Z"/><path class="ln" d="M0 84 C40 76 70 56 110 60 S180 42 220 36"/><path class="ln dash" d="M0 88 C40 70 70 64 110 56 S170 48 220 30"/></svg>
+              </div></div>
+              <div class="fl fl-b"><div class="card">
+                <p class="card-h">Variance drivers</p>
+                <div class="bars"><i style="--w:82%"></i><i style="--w:58%"></i><i style="--w:40%"></i><i style="--w:24%"></i></div>
+              </div></div>
+              <div class="fl fl-c"><div class="card">
+                <p class="card-h">Scenarios</p>
+                <div class="chips"><span class="on">Base</span><span>Upside</span><span>Downside</span></div>
+              </div></div>
+            </div>
+          </div>
+        </section>
 
-      <section class="sec" id="path">
-        <h2>Experience</h2>
-        <!-- EDIT: your roles, newest first -->
-        <ol class="timeline">
-          <li><span class="when">[Year] to now</span><div><h3>Data Scientist, Finance, GE Aerospace</h3><p>[One line on your team and what you own.]</p></div></li>
-          <li><span class="when">[Year] to [Year]</span><div><h3>[Previous role, company]</h3><p>[One line on what you did there.]</p></div></li>
-          <li><span class="when">[Year]</span><div><h3>[Degree, university]</h3><p>[Optional: focus or thesis.]</p></div></li>
-        </ol>
-      </section>
+        <section class="rail-sec" id="f-work">
+          <h2 data-split>Selected work</h2>
+          <!-- EDIT: replace with your real projects -->
+          <div class="rail" data-rail>
+            <article class="panel dark">
+              <div class="panel-art"><svg viewBox="0 0 400 220"><path class="ln" d="M0 180 C60 170 90 120 150 130 S240 60 300 80 S370 40 400 30"/><path class="band" d="M0 160 C60 150 90 100 150 110 S240 40 300 60 S370 20 400 10 L400 50 C370 60 340 100 300 100 S240 82 150 150 S60 190 0 200 Z"/></svg></div>
+              <h3>[Project one]</h3><p>[Two lines: the finance problem, what you built, and what changed because of it.]</p><p class="tags">[Tool] [Tool] [Tool]</p>
+            </article>
+            <article class="panel dark">
+              <div class="panel-art"><svg viewBox="0 0 400 220"><g class="bars-v"><rect x="30" y="60" width="40" height="140"/><rect x="100" y="100" width="40" height="100"/><rect x="170" y="40" width="40" height="160"/><rect x="240" y="120" width="40" height="80"/><rect x="310" y="80" width="40" height="120"/></g></svg></div>
+              <h3>[Project two]</h3><p>[Two lines: the finance problem, what you built, and what changed because of it.]</p><p class="tags">[Tool] [Tool] [Tool]</p>
+            </article>
+            <article class="panel dark">
+              <div class="panel-art"><svg viewBox="0 0 400 220"><g class="dots"><circle cx="60" cy="150" r="6"/><circle cx="110" cy="120" r="9"/><circle cx="160" cy="135" r="5"/><circle cx="210" cy="90" r="12"/><circle cx="260" cy="100" r="7"/><circle cx="310" cy="60" r="10"/><circle cx="350" cy="70" r="5"/></g><path class="ln" d="M40 165 L360 50"/></svg></div>
+              <h3>[Project three]</h3><p>[Two lines: the finance problem, what you built, and what changed because of it.]</p><p class="tags">[Tool] [Tool] [Tool]</p>
+            </article>
+          </div>
+          <p class="rail-hint">Drag or swipe for more</p>
+        </section>
 
-      <section class="sec" id="contact">
-        <h2>Let's talk</h2>
-        <p class="lede">Data science roles, collaborations, speaking, or a question about my work.</p>
-        <div class="cta">
-          <!-- EDIT: your email, in both places -->
-          <a class="btn solid" href="mailto:[YOUR EMAIL]">Email [YOUR EMAIL]</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/avishek-bhagat-4aa2402ab/">Message on LinkedIn</a>
-        </div>
-      </section>
+        <section class="path" id="f-path" data-theme="light">
+          <h2 data-split>Experience</h2>
+          <!-- EDIT: your roles, newest first -->
+          <ol class="roles">
+            <li data-reveal><span class="yr">[Year] to now</span><div><h3>Data Scientist, Finance</h3><p>GE Aerospace, Bengaluru. [One line on your team and what you own.]</p></div></li>
+            <li data-reveal><span class="yr">[Year] to [Year]</span><div><h3>[Previous role]</h3><p>[Company]. [One line on what you did there.]</p></div></li>
+            <li data-reveal><span class="yr">[Year]</span><div><h3>[Degree]</h3><p>[University]. [Optional: focus or thesis.]</p></div></li>
+          </ol>
+        </section>
 
-      <aside class="teaser">
-        <p>Off the clock I run <strong>Food Asylum</strong>, where 26,000 people follow along as I eat my way around Bengaluru.</p>
-        <button class="btn warm" data-flip>Flip the site over</button>
-      </aside>
-      <footer class="foot">© 2026 Avishek Bhagat</footer>
+        <section class="contact" id="f-contact">
+          <h2 class="huge" data-split>Let's talk.</h2>
+          <p class="sub" data-reveal>Data science roles, finance analytics, speaking, or a question about my work.</p>
+          <div class="btns" data-reveal>
+            <!-- EDIT: your email, in both places -->
+            <a class="btn light" href="mailto:[YOUR EMAIL]">Email [YOUR EMAIL]</a>
+            <a class="btn line" href="https://www.linkedin.com/in/avishek-bhagat-4aa2402ab/">Message on LinkedIn</a>
+          </div>
+          <p class="foot">© 2026 Avishek Bhagat</p>
+        </section>
+      </div>
     </div>
 
-    <!-- ===================== BACK: FOOD ASYLUM ===================== -->
-    <div class="face back" id="back" tabindex="-1" inert>
-      <header class="bar">
-        <a class="who" href="#back-top">Food Asylum</a>
-        <nav class="links" aria-label="Food Asylum sections">
-          <a href="#reels">Reels</a>
-          <a href="#plates">Plates</a>
-          <a href="#collab">Collab</a>
-        </nav>
-        <button class="flip-btn" data-flip aria-label="Flip the site back to data science">
-          <span class="coin" aria-hidden="true"><i></i></span>Data science
-        </button>
-      </header>
+    <!-- =================== BACK: FOOD ASYLUM =================== -->
+    <div class="face back" id="back" data-base="warm" inert>
+      <div class="face-in">
+        <header class="top">
+          <a class="who serif" href="#b-hero">Food Asylum</a>
+          <nav aria-label="Food Asylum sections"><a href="#b-reels">Reels</a><a href="#b-numbers">Numbers</a><a href="#b-collab">Collab</a></nav>
+        </header>
 
-      <section class="fhero" id="back-top">
-        <div class="fhero-text">
-          <h1>Food<br>Asylum</h1>
-          <p class="role">I eat my way around Bengaluru so you know where it's worth going. Honest takes, hidden places and the dishes worth the queue.</p>
-          <div class="cta">
-            <a class="btn chili" href="https://www.instagram.com/foodasylum__/">Follow @foodasylum__</a>
+        <section class="hero fhero" id="b-hero">
+          <div class="hero-copy" id="bHeroCopy">
+            <h1 class="serif" data-split>Food Asylum</h1>
+            <p class="sub" data-reveal>Eating my way around Bengaluru, so you know where it's worth going.</p>
+            <div class="btns" data-reveal><a class="btn char" href="https://www.instagram.com/foodasylum__/">Follow @foodasylum__</a></div>
           </div>
-        </div>
-        <div class="bowl-wrap">
-          <canvas id="bowl" role="img" aria-label="A 3D bowl of ramen. Tap it to toss the toppings."></canvas>
-          <p class="drag-hint">Tap the bowl</p>
-        </div>
-      </section>
+          <canvas id="bowl" class="bowl-canvas" role="img" aria-label="A 3D bowl of ramen. Tap it to toss the toppings."></canvas>
+        </section>
 
-      <section class="numbers" aria-label="Instagram numbers">
-        <div><b data-count="26" data-suffix="K">26K</b><span>followers</span></div>
-        <div><b data-count="552">552</b><span>posts</span></div>
-        <div><b data-count="728">728</b><span>following</span></div>
-        <!-- EDIT: from your Instagram professional dashboard -->
-        <div><b>[REACH]</b><span>accounts reached, 30 days</span></div>
-        <div><b>[ER %]</b><span>engagement rate</span></div>
-      </section>
+        <section class="scene" id="b-plate" data-scene="plate" aria-label="Featured plate">
+          <div class="pin">
+            <div class="plate-frame" id="plateFrame">
+              <div class="ph" data-img="images/hero-food.jpg">Add images/hero-food.jpg</div>
+              <div class="plate-shade"></div>
+              <p class="plate-line serif">Bengaluru,<br>one plate at a time.</p>
+            </div>
+            <div class="pfloat pf-phone" aria-hidden="true"><div class="phone"><div class="ph" data-img="images/reel-1.jpg">reel-1.jpg</div><span class="play"></span></div></div>
+            <div class="pfloat pf-a" aria-hidden="true"><div class="chip"><b>26K</b> followers</div></div>
+            <div class="pfloat pf-b" aria-hidden="true"><div class="chip"><b>552</b> posts</div></div>
+          </div>
+        </section>
 
-      <section class="fsec" id="reels">
-        <h2>Latest reels</h2>
-        <div class="reel-row" id="reelRow"></div>
-      </section>
+        <section class="rail-sec" id="b-reels">
+          <h2 class="serif" data-split>Latest reels</h2>
+          <div class="rail reels" id="reelRail" data-rail></div>
+          <p class="rail-hint">Drag or swipe for more</p>
+        </section>
 
-      <section class="fsec" id="plates">
-        <h2>Recent plates</h2>
-        <div class="plates" id="plateGrid"></div>
-      </section>
+        <section class="numbers" id="b-numbers" data-theme="dark">
+          <div class="num" data-reveal><b data-count="26" data-suffix="K">0</b><span>followers</span></div>
+          <div class="num" data-reveal><b data-count="552">0</b><span>posts</span></div>
+          <div class="num" data-reveal><b data-count="728">0</b><span>following</span></div>
+          <!-- EDIT: from your Instagram professional dashboard -->
+          <div class="num" data-reveal><b>[REACH]</b><span>accounts reached in 30 days</span></div>
+        </section>
 
-      <section class="fsec collab" id="collab">
-        <h2>Bring me to your table</h2>
-        <p class="lede">Restaurants, cafés and food brands in Bengaluru: I'm happy to visit, try the menu and tell my followers what I honestly think. Ask for the media kit.</p>
-        <div class="cta">
-          <a class="btn chili" href="mailto:[YOUR EMAIL]">Email [YOUR EMAIL]</a>
-          <a class="btn outline" href="https://www.instagram.com/foodasylum__/">DM on Instagram</a>
-        </div>
-      </section>
+        <section class="rail-sec" id="b-plates">
+          <h2 class="serif" data-split>Recent plates</h2>
+          <div class="rail plates" id="plateRail" data-rail></div>
+        </section>
 
-      <aside class="teaser warm-teaser">
-        <p>On weekdays I'm a data scientist in finance at GE Aerospace.</p>
-        <button class="btn dark" data-flip>Flip back to data science</button>
-      </aside>
-      <footer class="foot">© 2026 Food Asylum by Avishek Bhagat</footer>
+        <section class="contact" id="b-collab">
+          <h2 class="huge serif" data-split>Bring me to your table.</h2>
+          <p class="sub" data-reveal>Restaurants, cafés and food brands in Bengaluru: I'll visit, try the menu and tell my followers what I honestly think.</p>
+          <div class="btns" data-reveal>
+            <a class="btn char" href="mailto:[YOUR EMAIL]">Email [YOUR EMAIL]</a>
+            <a class="btn line" href="https://www.instagram.com/foodasylum__/">DM on Instagram</a>
+          </div>
+          <p class="foot">© 2026 Food Asylum by Avishek Bhagat</p>
+        </section>
+      </div>
     </div>
 
   </div>
+</div>
+
+<div class="dock" id="dock">
+  <button class="dock-btn" id="flipBtn"><span class="coin" aria-hidden="true"><i></i></span><span id="flipLabel">Off the clock: Food Asylum</span></button>
 </div>
 
 <script type="module" src="js/main.js"></script>

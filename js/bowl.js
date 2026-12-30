@@ -7,7 +7,7 @@ export function createBowl(canvas, { reduce }) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 3.4, 6.4); camera.lookAt(0, 0.55, 0);
+  camera.position.set(0, 3.0, 6.8); camera.lookAt(0, 0.7, 0);
 
   scene.add(new THREE.HemisphereLight(0xfff4e2, 0xc98a1e, 1.4));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 6, 4); scene.add(key);
@@ -106,11 +106,11 @@ export function createBowl(canvas, { reduce }) {
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const far = w / h < 0.9 ? 1.25 : 1; camera.position.set(0, 3.4 * far, 6.4 * far); camera.lookAt(0, 0.55, 0);
+    const far = w / h < 0.9 ? 1.6 : 1; camera.position.set(0, 3.0 * far, 6.8 * far); camera.lookAt(0, 0.7, 0);
   }
   new ResizeObserver(resize).observe(canvas); resize();
 
-  let active = false, visible = true, raf = 0; const clock = new THREE.Clock(); let last = 0;
+  let active = false, visible = true, raf = 0, scrollT = 0, sct = 0; const clock = new THREE.Clock(); let last = 0;
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; kick(); }).observe(canvas);
   function frame() {
     raf = 0; if (!active || !visible) return;
@@ -118,7 +118,7 @@ export function createBowl(canvas, { reduce }) {
     if (!reduce) bowlG.rotation.y += dt * 0.25;
     world.rotation.x += ((my * 0.25) - world.rotation.x) * 0.06;
     world.rotation.z += ((-mx * 0.18) - world.rotation.z) * 0.06;
-    world.position.y = Math.sin(t * 1.2) * 0.04;
+    sct += (scrollT - sct) * 0.08; world.position.y = Math.sin(t * 1.2) * 0.04 + sct * 0.9; bowlG.rotation.y += sct * dt * 0.6;
     steamMat.uniforms.uT.value = t;
     toppings.forEach((tp) => {
       if (tp.vy !== 0 || tp.m.position.y > tp.y0) {
@@ -130,5 +130,5 @@ export function createBowl(canvas, { reduce }) {
     if (!reduce) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && active && visible) raf = requestAnimationFrame(frame); }
-  return { setActive(v) { active = v; if (v) { clock.getDelta(); kick(); } } };
+  return { setActive(v) { active = v; if (v) { clock.getDelta(); kick(); } }, setScroll(p) { scrollT = p; } };
 }

@@ -2,8 +2,9 @@
 // Avishek Bhagat: two-sided site.
 // Edit the lists below; everything else is wiring.
 // =========================================================
+import Lenis from 'lenis';
 
-// Food Asylum reels. Add covers to images/ and paste each reel's link.
+// Reels on the Food Asylum side. Put covers in images/ and paste each reel's link.
 const REELS = [
   { img: 'images/reel-1.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
   { img: 'images/reel-2.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
@@ -12,118 +13,197 @@ const REELS = [
   { img: 'images/reel-5.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
   { img: 'images/reel-6.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' }
 ];
-
-// Recent plates for the photo grid.
+// Recent plates rail.
 const PLATES = [
   { img: 'images/food-1.jpg', dish: '[Dish]', place: '[Place, area]' },
   { img: 'images/food-2.jpg', dish: '[Dish]', place: '[Place, area]' },
   { img: 'images/food-3.jpg', dish: '[Dish]', place: '[Place, area]' },
   { img: 'images/food-4.jpg', dish: '[Dish]', place: '[Place, area]' },
   { img: 'images/food-5.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-6.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-7.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-8.jpg', dish: '[Dish]', place: '[Place, area]' }
+  { img: 'images/food-6.jpg', dish: '[Dish]', place: '[Place, area]' }
 ];
 
 // ---------------------------------------------------------
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => 1 - Math.pow(1 - x, 3);
+const range = (p, a, b) => clamp((p - a) / (b - a));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const addImg = (box, src, alt) => { const im = new Image(); im.alt = alt; im.loading = 'lazy'; im.decoding = 'async'; im.onload = () => box.appendChild(im); im.src = src; };
 
-// ---------- build reels and plates ----------
-const reelRow = $('#reelRow');
-REELS.forEach((r, i) => {
-  const a = document.createElement('a'); a.className = 'reel'; a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-  a.innerHTML = `<div class="reel-media"><span class="ph"></span><span class="reel-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></div><b></b><span class="pl"></span>`;
-  $('.ph', a).textContent = 'Add images/reel-' + (i + 1) + '.jpg';
-  addImg($('.reel-media', a), r.img, r.title);
-  $('b', a).textContent = r.title; $('.pl', a).textContent = r.plays;
-  reelRow.appendChild(a);
-});
-const plateGrid = $('#plateGrid');
-PLATES.forEach((p, i) => {
-  const f = document.createElement('figure'); f.className = 'plate'; f.tabIndex = 0;
-  f.innerHTML = `<div class="plate-ph"></div><figcaption><b></b><span></span></figcaption>`;
-  $('.plate-ph', f).textContent = 'Add images/food-' + (i + 1) + '.jpg';
-  addImg(f, p.img, p.dish + ' at ' + p.place);
-  $('figcaption b', f).textContent = p.dish; $('figcaption span', f).textContent = p.place;
-  plateGrid.appendChild(f);
-});
-
-// ---------- 3D tilt on cards and reels ----------
-function tilt(el, max = 10) {
-  el.addEventListener('pointermove', (e) => {
-    if (reduce || e.pointerType === 'touch') return;
-    const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateZ(8px)`;
-  });
-  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+function loadInto(ph) {
+  const src = ph.dataset.img; if (!src) return;
+  const im = new Image(); im.alt = ''; im.decoding = 'async';
+  im.onload = () => { ph.appendChild(im); ph.classList.add('has-img'); };
+  im.src = src;
 }
-$$('.tilt').forEach((el) => tilt(el, 8));
-$$('.reel').forEach((el) => tilt(el, 14));
+
+// ---------- build rails ----------
+$('#reelRail').innerHTML = REELS.map((r, i) => `<a class="reel" href="${r.url}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="${r.img}">Add images/reel-${i + 1}.jpg</div></div><b></b><span class="pl"></span></a>`).join('');
+$$('#reelRail .reel').forEach((a, i) => { $('b', a).textContent = REELS[i].title; $('.pl', a).textContent = REELS[i].plays; a.setAttribute('aria-label', 'Watch reel: ' + REELS[i].title); });
+$('#plateRail').innerHTML = PLATES.map((p, i) => `<figure class="plate"><div class="media"><div class="ph" data-img="${p.img}">Add images/food-${i + 1}.jpg</div></div><figcaption><b></b><span></span></figcaption></figure>`).join('');
+$$('#plateRail .plate').forEach((f, i) => { $('b', f).textContent = PLATES[i].dish; $('span', f).textContent = PLATES[i].place; });
+$$('.ph[data-img]').forEach(loadInto);
+
+// ---------- split headings into words ----------
+$$('[data-split]').forEach((el) => {
+  let i = 0;
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+  el.setAttribute('aria-label', el.textContent);
+});
+
+// ---------- drag-to-scroll rails ----------
+$$('[data-rail]').forEach((rail) => {
+  let down = false, sx = 0, sl = 0, moved = 0;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('dragging'); });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('dragging'); });
+  rail.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  rail.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+});
+
+// ---------- one controller per side ----------
+function makeSide(face) {
+  const content = $('.face-in', face);
+  const lenis = reduce ? null : new Lenis({ wrapper: face, content, lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
+  const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: face, threshold: 0.18 });
+  $$('[data-reveal],[data-split]', face).forEach((el) => io.observe(el));
+  $$('a[href^="#"]', face).forEach((a) => a.addEventListener('click', (e) => {
+    const t = $(a.getAttribute('href'), face); if (!t) return; e.preventDefault();
+    lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
+  const themed = $$('[data-theme]', face);
+  return {
+    face, lenis,
+    scrollY: () => face.scrollTop,
+    start() { lenis?.start(); }, stop() { lenis?.stop(); },
+    theme() {
+      const mid = innerHeight * 0.55; let cls = '';
+      themed.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cls = 't-' + s.dataset.theme; });
+      face.classList.toggle('t-light', cls === 't-light'); face.classList.toggle('t-dark', cls === 't-dark');
+    }
+  };
+}
+const front = makeSide($('#front')), back = makeSide($('#back'));
+back.stop();
+let scenes = {};
+
+// ---------- scroll-driven scenes ----------
+const sceneProg = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const fHero = $('#fHeroCopy'), bHero = $('#bHeroCopy');
+const lines = $$('#f-story .story-line'), flA = $('.fl-a'), flB = $('.fl-b'), flC = $('.fl-c');
+const plateFrame = $('#plateFrame'), plateShade = $('.plate-shade'), plateLine = $('.plate-line');
+const pfPhone = $('.pf-phone'), pfA = $('.pf-a'), pfB = $('.pf-b');
+
+function frontFrame() {
+  const hp = clamp(front.scrollY() / innerHeight);
+  fHero.style.transform = `translateY(${-hp * 120}px) scale(${1 - hp * 0.06})`; fHero.style.opacity = 1 - hp * 1.3;
+  scenes.globe?.setScroll(hp);
+  // story: 4 lines in sequence, cards drift through depth
+  const p = sceneProg($('#f-story')), n = lines.length;
+  if (!reduce) lines.forEach((l, i) => {
+    const a = i / n, b = (i + 1) / n, inP = ease(range(p, a - 0.02, a + 0.08)), outP = i === n - 1 ? 0 : ease(range(p, b - 0.06, b + 0.02));
+    const y = (1 - inP) * 60 - outP * 60;
+    l.style.opacity = (inP * (1 - outP)).toFixed(3); l.style.transform = `translateY(${y}px)`; l.style.filter = `blur(${((1 - inP) + outP) * 12}px)`;
+  });
+  flA.style.transform = `translate3d(${p * 30}px, ${(0.5 - p) * 260}px, ${-200 + p * 260}px) rotateY(${18 - p * 30}deg) rotateX(${6 - p * 8}deg)`;
+  flB.style.transform = `translate3d(${-p * 40}px, ${(0.5 - p) * 420}px, ${-60 + p * 120}px) rotateY(${-22 + p * 34}deg)`;
+  flC.style.transform = `translate3d(0, ${(0.6 - p) * 340}px, ${-320 + p * 380}px) rotateY(${12 - p * 20}deg) rotateX(${-8 + p * 12}deg)`;
+  const fade = range(p, 0, 0.08) * (1 - range(p, 0.94, 1));
+  [flA, flB, flC].forEach((f) => { f.style.opacity = fade.toFixed(3); });
+  front.theme();
+}
+function backFrame() {
+  const hp = clamp(back.scrollY() / innerHeight);
+  bHero.style.transform = `translateY(${-hp * 120}px)`; bHero.style.opacity = 1 - hp * 1.3;
+  scenes.bowl?.setScroll(hp);
+  const p = sceneProg($('#b-plate'));
+  const g = ease(range(p, 0, 0.45));
+  const ix = (1 - g) * 22, iy = (1 - g) * 18, rad = (1 - g) * 28;
+  plateFrame.style.clipPath = `inset(${iy}vh ${ix}vw ${iy}vh ${ix}vw round ${rad}px)`;
+  plateShade.style.opacity = range(p, 0.35, 0.6).toFixed(3);
+  const lp = ease(range(p, 0.42, 0.62)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 40}px)`;
+  pfPhone.style.transform = `translate3d(0, ${(0.4 - p) * 500}px, 0) rotate(${4 - p * 8}deg)`;
+  pfA.style.transform = `translate3d(0, ${(0.3 - p) * 700}px, 0)`;
+  pfB.style.transform = `translate3d(0, ${(0.5 - p) * 380}px, 0)`;
+  const pf = range(p, 0.05, 0.2) * (1 - range(p, 0.85, 1));
+  [pfPhone, pfA, pfB].forEach((f) => { f.style.opacity = pf.toFixed(3); });
+  back.theme();
+}
 
 // ---------- the flip ----------
-const flipper = $('#flipper'), front = $('#front'), back = $('#back');
-let angle = 0, busy = false, scenes = {};
+const flipper = $('#flipper'), label = $('#flipLabel');
+let angle = 0, busy = false;
 const onBack = () => Math.round(angle / 180) % 2 === 1;
-
-function setSides() {
-  const b = onBack();
-  front.inert = b; back.inert = !b;
-  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist at GE Aerospace';
-  $('meta[name="theme-color"]').content = b ? '#F4B63F' : '#08101F';
+function setSide(b) {
+  $('#front').inert = b; $('#back').inert = !b;
+  document.body.classList.toggle('on-back', b);
+  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist in finance at GE Aerospace';
+  $('meta[name="theme-color"]').content = b ? '#F3EFE8' : '#000000';
+  (b ? back : front).start(); (b ? front : back).stop();
   scenes.globe?.setActive(!b); scenes.bowl?.setActive(b);
+  if (b) countUp();
 }
-
-function flip(toBack) {
-  if (busy || toBack === onBack()) return;
-  busy = true;
+function swapLabel(b) {
+  label.classList.add('swap');
+  setTimeout(() => { label.textContent = b ? 'Back to data science' : 'Off the clock: Food Asylum'; label.classList.remove('swap'); }, 300);
+}
+function flip() {
+  if (busy) return; busy = true;
+  const b = !onBack(), a0 = angle, a1 = angle + 180;
   scenes.globe?.setActive(true); scenes.bowl?.setActive(true);
-  const a0 = angle, a1 = angle + 180;
+  swapLabel(b);
   const done = () => {
-    angle = a1 % 360; flipper.style.transform = `rotateY(${angle}deg)`;
-    document.body.classList.remove('flipping'); busy = false; setSides();
-    (onBack() ? back : front).focus({ preventScroll: true });
-    history.replaceState(null, '', onBack() ? '#food-asylum' : location.pathname);
-    if (onBack()) countUp();
+    angle = a1 % 360; flipper.style.transform = `rotateY(${angle}deg)`; busy = false; setSide(b);
+    history.replaceState(null, '', b ? '#food-asylum' : location.pathname);
+    (b ? $('#back') : $('#front')).focus({ preventScroll: true });
   };
-  if (reduce) { done(); return; }
-  document.body.classList.add('flipping');
-  const anim = flipper.animate([
+  if (reduce) return done();
+  flipper.animate([
     { transform: `rotateY(${a0}deg) translateZ(0) scale(1)` },
-    { transform: `rotateY(${a0 + 90}deg) translateZ(-420px) scale(.86)`, offset: 0.5 },
+    { transform: `rotateY(${a0 + 30}deg) translateZ(-260px) scale(.9)`, offset: 0.25 },
+    { transform: `rotateY(${a1 - 30}deg) translateZ(-260px) scale(.9)`, offset: 0.75 },
     { transform: `rotateY(${a1}deg) translateZ(0) scale(1)` }
-  ], { duration: 1150, easing: 'cubic-bezier(.7,0,.3,1)' });
-  anim.onfinish = done;
+  ], { duration: 1600, easing: 'cubic-bezier(.76,0,.24,1)' }).onfinish = done;
 }
-$$('[data-flip]').forEach((b) => b.addEventListener('click', () => flip(!onBack())));
-document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) flip(!onBack()); });
+$('#flipBtn').addEventListener('click', flip);
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) flip(); });
 
-// ---------- numbers count up when the food side is shown ----------
+// ---------- count up ----------
 let counted = false;
 function countUp() {
-  if (counted || reduce) return; counted = true;
-  const nums = $$('[data-count]'); const t0 = performance.now();
+  if (counted) return; counted = true;
+  const nums = $$('[data-count]'), t0 = performance.now() + 500;
   const step = (now) => {
-    const k = Math.min(1, (now - t0) / 1400), q = 1 - Math.pow(1 - k, 3);
+    const k = clamp((now - t0) / 1800), q = ease(k);
     nums.forEach((n) => { const v = +n.dataset.count * q, s = n.dataset.suffix || ''; n.textContent = (s ? (k < 1 ? v.toFixed(1) : v.toFixed(0)) : Math.round(v)) + s; });
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
 
-// ---------- 3D scenes (loaded after first paint) ----------
-const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-if (webgl) {
-  Promise.all([import('./globe.js'), import('./bowl.js')]).then(([g, b]) => {
-    scenes.globe = g.createGlobe($('#globe'), { reduce });
-    scenes.bowl = b.createBowl($('#bowl'), { reduce });
-    if (location.hash === '#food-asylum') { angle = 180; flipper.style.transform = 'rotateY(180deg)'; countUp(); }
-    setSides();
-  }).catch((err) => console.warn('3D scenes could not start:', err));
-} else {
-  $('#globe').hidden = true; $('#bowl').hidden = true;
-  if (location.hash === '#food-asylum') { angle = 180; flipper.style.transform = 'rotateY(180deg)'; }
-  setSides();
+// ---------- main loop ----------
+function loop(t) {
+  front.lenis?.raf(t); back.lenis?.raf(t);
+  if (!onBack() || busy) frontFrame();
+  if (onBack() || busy) backFrame();
+  requestAnimationFrame(loop);
 }
+requestAnimationFrame(loop);
+
+// ---------- 3D, then reveal the page ----------
+const startOnBack = location.hash === '#food-asylum';
+if (startOnBack) { angle = 180; flipper.style.transform = 'rotateY(180deg)'; label.textContent = 'Back to data science'; }
+const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+const ready = () => {
+  setSide(onBack());
+  document.body.classList.add('ready');
+  const face = onBack() ? $('#back') : $('#front');
+  setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
+};
+if (webgl) {
+  Promise.all([import('./globe.js'), import('./bowl.js')])
+    .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
+    .catch((err) => console.warn('3D scenes could not start:', err))
+    .finally(ready);
+} else { $('#globe').hidden = true; $('#bowl').hidden = true; ready(); }

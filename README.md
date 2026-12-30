@@ -1,30 +1,28 @@
 # Avishek Bhagat
 
-A two-sided personal site. The front is my data science portfolio, led by a live 3D globe of flight routes out of Bengaluru. Press **Food Asylum** (or the `F` key) and the whole site flips over in 3D to my food page, with a 3D bowl of ramen you can tap to toss the toppings.
+A two-sided personal site with smooth, cinematic motion.
+
+- **Front:** my data science work in finance at GE Aerospace. Black and white, a slow monochrome globe that rises like a horizon, a pinned story that reveals line by line while forecast cards drift past in 3D, swipeable project panels and an experience section that fades the page to light.
+- **Back:** Food Asylum. The bottom bar (or the `F` key) flips the whole site over in 3D. Warm off-white and charcoal, a 3D ramen bowl you can tap, a food photo that grows to full screen as you scroll, swipeable reels and plates, and counters for the Instagram numbers.
 
 Live at https://avishekbhagat.github.io/. Link straight to the food side with https://avishekbhagat.github.io/#food-asylum.
 
-Plain HTML, CSS and JavaScript with no build step. Three.js is bundled in `vendor/`, so the site doesn't depend on any CDN.
+Plain HTML, CSS and JavaScript with no build step. Three.js (3D) and Lenis (smooth scrolling) are bundled in `vendor/`.
 
 ## Files
 
 | File | What's in it |
 |---|---|
-| `index.html` | All the words on both sides: projects, experience, stats, contact |
-| `js/main.js` | Reel and photo lists (top of the file), the flip, card tilt, count-up numbers |
+| `index.html` | All the words on both sides: story lines, projects, experience, stats, contact |
+| `js/main.js` | Reel and plate lists (top of the file), scroll scenes, reveals, the flip |
 | `js/globe.js` | The globe; edit `CITIES` to change the routes |
 | `js/bowl.js` | The ramen bowl |
 | `js/land.js` | Continent dots for the globe (generated, don't edit) |
-| `style.css` | Colours, type and layout for both sides |
-| `images/` | Food photos and reel covers |
+| `style.css` | Colours, type, layout and transitions |
+| `images/` | Photos (see `images/README.md` for names) |
 
 ## Fill in
 
-Search for `[` to find every placeholder:
-
-- **Projects, tools and experience** in `index.html`.
-- **Email**, used on both sides in `index.html`.
-- **Instagram insights** (reach, engagement) on the food side in `index.html`.
-- **Photos and reels**: images go in `images/`, captions and links in `js/main.js`.
+Search for `[` to find every placeholder: projects and tools, experience, email (both sides), Instagram reach, and photo captions and reel links in `js/main.js`.
 
 Every commit to `main` redeploys the site within a minute or two.
