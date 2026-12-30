@@ -23,7 +23,7 @@ The design template is **locked** (snapshot branch `template-v1`, never push to 
 
 - Never commit or push straight to `main`. Every change goes on its own branch named for what it does (for example `reels-cylinder-width`, `fix-hero-contrast`).
 - Open a pull request into `main` with: what changed and why, before and after screenshots for anything visual, and the local test result (both sides and the flip, no console errors).
-- Merge only when Avishek merges it himself or says to merge it. Use a normal merge or squash; delete the branch after.
+- Avishek (30 Dec 2026): "merge, don't ask". Once a PR is tested (both sides, the flip, phone and desktop, no console errors), merge it yourself and tell him it's live. Still ask first for anything that touches secrets, the workflow, the template lock or the compliance rules. Squash merge.
 - Pushing to `main` deploys the live site within about a minute, so a merge is a release.
 - Never push to `template-v1`.
 
