@@ -314,7 +314,8 @@ fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : nu
     $('#coverWall').innerHTML = cols.map((col) => `<div class="col">${[...col, ...col].map((t) => `<img src="${esc(t)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`).join('');
   }
   // guide
-  const places = g.places || [], grid = $('#guideGrid'), more = $('#guideMore'), count = $('#guideCount'), search = $('#guideSearch');
+  const when = (p) => Date.parse(p.date) || 0;
+  const places = (g.places || []).slice().sort((a, b) => when(b) - when(a)), grid = $('#guideGrid'), more = $('#guideMore'), count = $('#guideCount'), search = $('#guideSearch');
   let type = 'All', q = '', shown = 12;
   const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: $('#back'), threshold: 0.1 });
   $('#guideChips').innerHTML = GUIDE_TYPES.map((t) => `<button type="button" class="chip-f" aria-pressed="${t === 'All'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
@@ -331,7 +332,7 @@ fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : nu
         <a class="thumb" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Watch the reel about ${esc(p.name)}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">` : ''}</a>
         <div>
           <h3>${esc(p.name)}</h3>
-          <p class="meta">${esc([p.area, p.type].filter(Boolean).join(', '))}</p>
+          <p class="meta">${esc([p.area, p.type].filter(Boolean).join(', '))}${p.date ? ` <span class="when">${esc(p.date.replace(/ \d+,/, ''))}</span>` : ''}</p>
           <p class="take">${esc(p.take)}</p>
           ${p.tip ? `<p class="tip">${esc(p.tip)}</p>` : ''}
           <a class="watch" href="${esc(p.url)}" target="_blank" rel="noopener">Watch the reel${p.views ? `, ${esc(p.views)} views` : ''}</a>

@@ -265,3 +265,4 @@ body.ready .stage::after{opacity:0}
 .round-btn:hover{transform:scale(1.06);background:rgba(26,22,18,.06)}.round-btn:active{transform:scale(.95)}
 .round-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:760px){.cyl .reel{left:-90px;width:180px}.cyl-wrap{height:520px}}
+.place .meta .when{display:block;margin-top:2px}
