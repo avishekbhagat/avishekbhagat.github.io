@@ -76,4 +76,4 @@ No accent colours on either side. The only colour comes from photos, the ramen b
 - **New stat:** copy a `<div class="num" data-reveal>` in the Numbers section.
 - New headings get `data-split` for the word reveal; new paragraphs and buttons get `data-reveal`.
 
-- Featured photo scene (`#b-plate`): the photo opens like a camera iris, a circle growing from the centre with a thin lens ring, while the photo eases from a slight zoom. Six chips float over it: followers, average views, top reel, reel views on the left, brands bottom right, plus the phone.
+- Featured photo scene (`#b-plate`): the photo opens as a soft, feathered circle of light from the centre over a long, slow scroll (400vh), easing from a gentle zoom; the motion trails the scroll slightly so it glides. Numbers fade in one after another and drift slowly. Six chips float over it: followers, average views, top reel, reel views on the left, brands bottom right, plus the phone.

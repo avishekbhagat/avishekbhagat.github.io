@@ -208,7 +208,9 @@ const fHero = $('#fHeroCopy'), bHero = $('#bHeroCopy');
 const lines = $$('#f-story .story-line'), flA = $('.fl-a'), flB = $('.fl-b'), flC = $('.fl-c');
 const plateFrame = $('#plateFrame'), plateShade = $('.plate-shade'), plateLine = $('.plate-line');
 const pfPhone = $('.pf-phone'), pfA = $('.pf-a'), pfB = $('.pf-b'), pfC = $('.pf-c'), pfD = $('.pf-d'), pfE = $('.pf-e');
-const irisRing = $('.iris-ring'), platePh = $('#plateFrame > .ph');
+const platePh = $('#plateFrame > .ph');
+let irisG = 0;
+const smooth = (x) => x * x * (3 - 2 * x);  // gentle in and out
 
 function frontFrame() {
   const hp = clamp(front.scrollY() / innerHeight);
@@ -233,24 +235,27 @@ function backFrame() {
   bHero.style.transform = `translateY(${-hp * 120}px)`; bHero.style.opacity = 1 - hp * 1.3;
   scenes.bowl?.setScroll(hp);
   const p = sceneProg($('#b-plate'));
-  // camera iris: a circle opens from the centre like a lens, the photo settles from a slight zoom
-  const g = ease(range(p, 0, 0.45));
-  const full = Math.hypot(innerWidth, innerHeight) / 2 + 4;
-  const r = 34 + g * (full - 34);
-  plateFrame.style.clipPath = `circle(${r.toFixed(1)}px at 50% 50%)`;
-  if (platePh) platePh.style.transform = `scale(${(1.18 - g * 0.18).toFixed(4)})`;
-  irisRing.style.width = irisRing.style.height = (r * 2).toFixed(1) + 'px';
-  irisRing.style.opacity = (g < 0.98 ? 0.9 * (1 - g) + 0.1 : 0).toFixed(3);
-  plateShade.style.opacity = range(p, 0.35, 0.6).toFixed(3);
-  const lp = ease(range(p, 0.42, 0.62)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 40}px)`;
-  pfPhone.style.transform = `translate3d(0, ${(0.4 - p) * 500}px, 0) rotate(${4 - p * 8}deg)`;
-  pfA.style.transform = `translate3d(0, ${(0.3 - p) * 700}px, 0)`;
-  pfC.style.transform = `translate3d(0, ${(0.45 - p) * 480}px, 0)`;
-  pfD.style.transform = `translate3d(0, ${(0.55 - p) * 620}px, 0)`;
-  pfB.style.transform = `translate3d(0, ${(0.6 - p) * 380}px, 0)`;
-  pfE.style.transform = `translate3d(0, ${(0.5 - p) * 540}px, 0)`;
-  const pf = range(p, 0.18, 0.32) * (1 - range(p, 0.85, 1));
-  [pfPhone, pfA, pfB, pfC, pfD, pfE].forEach((f, i) => { f.style.opacity = clamp(pf * 1.4 - i * 0.08).toFixed(3); });
+  // soft iris: a feathered circle of light opens slowly from the centre; the photo settles from a gentle zoom.
+  // irisG trails the scroll position, so the opening glides instead of tracking every wheel tick.
+  const want = reduce ? 1 : smooth(range(p, 0, 0.72));
+  irisG += (want - irisG) * (reduce ? 1 : 0.06);
+  const g = irisG, full = Math.hypot(innerWidth, innerHeight) / 2;
+  const feather = 140 + 220 * (1 - g);                       // very soft edge that tightens as it opens
+  const r = 60 + g * (full + feather);
+  const mask = g > 0.999 ? 'none' : `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - feather).toFixed(0)}px, transparent ${r.toFixed(0)}px)`;
+  plateFrame.style.webkitMaskImage = plateFrame.style.maskImage = mask;
+  plateFrame.style.clipPath = 'none';
+  if (platePh) { platePh.style.transform = `scale(${(1.12 - g * 0.12).toFixed(4)})`; platePh.style.opacity = (0.55 + 0.45 * g).toFixed(3); }
+  plateShade.style.opacity = smooth(range(p, 0.5, 0.75)).toFixed(3);
+  const lp = smooth(range(p, 0.55, 0.78)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 24}px)`;
+  // slow parallax drift for the floating numbers
+  pfPhone.style.transform = `translate3d(0, ${(0.6 - p) * 200}px, 0) rotate(${3 - p * 5}deg)`;
+  pfA.style.transform = `translate3d(0, ${(0.6 - p) * 260}px, 0)`;
+  pfC.style.transform = `translate3d(0, ${(0.62 - p) * 180}px, 0)`;
+  pfD.style.transform = `translate3d(0, ${(0.65 - p) * 230}px, 0)`;
+  pfB.style.transform = `translate3d(0, ${(0.68 - p) * 150}px, 0)`;
+  pfE.style.transform = `translate3d(0, ${(0.7 - p) * 200}px, 0)`;
+  [pfPhone, pfA, pfC, pfD, pfB, pfE].forEach((f, i) => { const a = 0.4 + i * 0.04; f.style.opacity = (smooth(range(p, a, a + 0.14)) * (1 - smooth(range(p, 0.9, 1)))).toFixed(3); });
   back.theme();
 }
 
@@ -325,7 +330,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230h'), import('./bowl.js?v=20261230h')])
+  Promise.all([import('./globe.js?v=20261230i'), import('./bowl.js?v=20261230i')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
