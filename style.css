@@ -95,7 +95,7 @@ h2.serif{letter-spacing:-.02em}
 .plate-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 60%);opacity:0}
 .plate-line{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(28px,7vh,72px);margin:0;color:#fff;font-size:clamp(44px,6vw,96px);line-height:.95;opacity:0;transform:translateY(40px)}
 .pfloat{position:absolute;will-change:transform;z-index:3}
-.pf-phone{right:8vw;top:18vh}.pf-a{left:8vw;top:20vh}.pf-b{left:14vw;bottom:16vh}
+.pf-phone{right:8vw;top:18vh}.pf-a{left:6vw;top:14vh}.pf-c{left:21vw;top:27vh}.pf-d{left:7vw;top:40vh}.pf-b{left:23vw;top:50vh}.pf-e{right:20vw;bottom:10vh}
 .phone{position:relative;width:min(230px,30vw);aspect-ratio:9/19;border-radius:34px;overflow:hidden;background:#1A1A1A;border:6px solid #111;box-shadow:0 50px 90px -30px rgba(0,0,0,.6)}
 .phone .ph{position:absolute;inset:0}
 .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.9)}
@@ -190,7 +190,7 @@ body.ready .stage::after{opacity:0}
   .fl-a{left:4vw;top:8vh}.fl-b{right:3vw;top:56vh}.fl-c{left:6vw;bottom:5vh}
   .card{width:58vw;padding:14px}
   .story-line{max-width:13ch}
-  .pf-phone{right:5vw;top:12vh}.pf-a{left:5vw;top:14vh}.pf-b{left:6vw;bottom:24vh}
+  .pf-phone{right:5vw;top:12vh}.pf-a{left:5vw;top:14vh}.pf-b{left:6vw;top:24vh}.pf-c,.pf-d,.pf-e{display:none}
   .roles li{grid-template-columns:1fr;gap:6px}
   .numbers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
   .panel-art{height:180px}
@@ -304,3 +304,8 @@ body.ready .stage::after{opacity:0}
 }
 @media (max-width:999px){#f-path .edu-h{margin-top:64px}}
 .panel .aside{margin-top:12px;color:#fff;opacity:.85;font-style:italic}
+
+/* camera iris ring that traces the opening */
+.iris-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 10px rgba(255,255,255,.08),inset 0 0 40px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+#plateFrame > .ph{transform-origin:50% 45%;will-change:transform}
+.plate-frame{border-radius:0}

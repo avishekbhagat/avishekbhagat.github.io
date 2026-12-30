@@ -75,3 +75,5 @@ No accent colours on either side. The only colour comes from photos, the ramen b
 - **New reel or plate:** add a line to `REELS` or `PLATES` at the top of `js/main.js`, and the image to `images/`.
 - **New stat:** copy a `<div class="num" data-reveal>` in the Numbers section.
 - New headings get `data-split` for the word reveal; new paragraphs and buttons get `data-reveal`.
+
+- Featured photo scene (`#b-plate`): the photo opens like a camera iris, a circle growing from the centre with a thin lens ring, while the photo eases from a slight zoom. Six chips float over it: followers, average views, top reel, reel views on the left, brands bottom right, plus the phone.
