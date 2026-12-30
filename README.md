@@ -1,32 +1,30 @@
-# Avishek Bhagat: newsprint to blueprint
+# Avishek Bhagat
 
-Personal site for **@foodasylum__** and for my day job as a data scientist at **GE Aerospace**.
+A two-sided personal site. The front is my data science portfolio, led by a live 3D globe of flight routes out of Bengaluru. Press **Food Asylum** (or the `F` key) and the whole site flips over in 3D to my food page, with a 3D bowl of ramen you can tap to toss the toppings.
 
-The top half is a riso-printed food zine: a thermal receipt, taped photos you can drag and flip, a film strip of reels and a kitchen ticket with page stats. As you scroll, a plate seen from above turns into a jet engine and the paper develops into a cyanotype blueprint. The bottom half is an engineering drawing, with an exploded engine you can pull apart, a parts list and a boarding pass for getting in touch.
+Live at https://avishekbhagat.github.io/. Link straight to the food side with https://avishekbhagat.github.io/#food-asylum.
 
-It's plain HTML, CSS and JavaScript, with no build step and nothing to install.
+Plain HTML, CSS and JavaScript with no build step. Three.js is bundled in `vendor/`, so the site doesn't depend on any CDN.
 
 ## Files
 
 | File | What's in it |
 |---|---|
-| `index.html` | All the words: intro, kitchen ticket stats, parts list skills, boarding pass, email |
-| `script.js` | Photo captions and reviews, reel links and play counts, and the ink themes (all at the top) |
-| `style.css` | Layout, type and animation |
-| `images/` | Food photos and reel covers (see `images/README.md` for file names) |
+| `index.html` | All the words on both sides: projects, experience, stats, contact |
+| `js/main.js` | Reel and photo lists (top of the file), the flip, card tilt, count-up numbers |
+| `js/globe.js` | The globe; edit `CITIES` to change the routes |
+| `js/bowl.js` | The ramen bowl |
+| `js/land.js` | Continent dots for the globe (generated, don't edit) |
+| `style.css` | Colours, type and layout for both sides |
+| `images/` | Food photos and reel covers |
 
-## Things to fill in
+## Fill in
 
-Search the files for `[` to find every placeholder.
+Search for `[` to find every placeholder:
 
-- **Email:** two places in the boarding pass in `index.html`.
-- **Stats:** the kitchen ticket in `index.html`, from your Instagram professional dashboard.
-- **Skills:** the parts list in `index.html`, one per engine stage.
-- **Photos:** `PHOTOS` in `script.js` for dish, place, a one-line review and a score; images go in `images/`.
-- **Reels:** `REELS` in `script.js` for each reel's link and play count.
-- **Default ink:** change `DEFAULT_INK` in `script.js`. Visitors can switch inks with the Ink tab, and the site remembers their pick.
+- **Projects, tools and experience** in `index.html`.
+- **Email**, used on both sides in `index.html`.
+- **Instagram insights** (reach, engagement) on the food side in `index.html`.
+- **Photos and reels**: images go in `images/`, captions and links in `js/main.js`.
 
-## Hosting
-
-This repository is published with GitHub Pages at https://avishekbhagat.github.io/.
-Every commit to `main` redeploys the site, usually within a minute.
+Every commit to `main` redeploys the site within a minute or two.
