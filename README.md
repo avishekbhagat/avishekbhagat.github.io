@@ -2,7 +2,7 @@
 
 A two-sided personal site with smooth, cinematic motion.
 
-- **Front:** my data science work in finance at GE Aerospace. Black and white, a slow monochrome globe that rises like a horizon, a pinned story that reveals line by line while forecast cards drift past in 3D, swipeable project panels and an experience section that fades the page to light.
+- **Front:** my data science work at GE Aerospace. Black and white, a slow monochrome globe that rises like a horizon, a pinned story that reveals line by line while forecast cards drift past in 3D, swipeable project panels and an experience section that fades the page to light.
 - **Back:** Food Asylum. The bottom bar (or the `F` key) flips the whole site over in 3D. Warm off-white and charcoal, a 3D ramen bowl you can tap, a food photo that grows to full screen as you scroll, swipeable reels and plates, and counters for the Instagram numbers.
 
 Live at https://avishekbhagat.github.io/. Link straight to the food side with https://avishekbhagat.github.io/#food-asylum.

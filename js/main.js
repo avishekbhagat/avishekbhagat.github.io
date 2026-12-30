@@ -230,7 +230,7 @@ const onBack = () => Math.round(angle / 180) % 2 === 1;
 function setSide(b) {
   $('#front').inert = b; $('#back').inert = !b;
   document.body.classList.toggle('on-back', b);
-  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist in finance at GE Aerospace';
+  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist at GE Aerospace';
   $('meta[name="theme-color"]').content = b ? '#F3EFE8' : '#000000';
   (b ? back : front).start(); (b ? front : back).stop();
   scenes.globe?.setActive(!b); scenes.bowl?.setActive(b);

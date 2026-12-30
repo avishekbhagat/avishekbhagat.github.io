@@ -12,7 +12,7 @@ One page, two sides, joined by a 3D flip.
 | Front: data science (opens first) | Back: Food Asylum |
 |---|---|
 | Hero: name, one-line role, two buttons, rising globe | Hero: serif title, one line, follow button, 3D ramen bowl |
-| Pinned story: four lines reveal one at a time, three floating finance cards | Pinned photo: a framed photo grows to full screen, phone and stat chips float past |
+| Pinned story: four lines reveal one at a time, three floating data science cards | Pinned photo: a framed photo grows to full screen, phone and stat chips float past |
 | Selected work: swipeable dark panels | Latest reels: phone-framed 9:16 cards |
 | Experience: page fades to light grey | Numbers: page fades to charcoal, counters |
 | Let's talk: huge centred line, contact buttons | Recent plates: swipeable 4:5 cards |

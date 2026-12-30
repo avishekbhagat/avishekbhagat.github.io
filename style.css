@@ -266,3 +266,4 @@ body.ready .stage::after{opacity:0}
 .round-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:760px){.cyl .reel{left:-90px;width:180px}.cyl-wrap{height:520px}}
 .place .meta .when{display:block;margin-top:2px}
+.path-btns{justify-content:flex-start;margin-top:40px}
