@@ -44,54 +44,76 @@ function loadInto(ph) {
 // ---------- Instagram content: data/instagram.json (updated daily), with the lists above as a fallback ----------
 const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
 const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? (r.likes >= 10000 ? short(r.likes) : r.likes.toLocaleString('en-IN')) + ' likes' : '', r.comments ? r.comments + (r.comments === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(', ');
-// ---------- Latest reels as a 3D cylinder: spins with page scroll, drag, arrows and a slow idle drift ----------
+// ---------- Latest reels: three flat phones in front, the rest bend away round a cylinder to the page edges ----------
 const cylinder = (() => {
   const wrap = $('#cylWrap'), ring = $('#reelRail');
-  let items = [], step = 36, radius = 420, rot = 0, target = 0, vel = 0, drag = null, moved = 0, visible = false, last = 0, idle = 0;
-  const face = () => $('#back');
+  // pos = which reel sits in the centre (in reel units, fractional while moving)
+  let items = [], n = 1, pos = 0, target = 0, vel = 0, drag = null, moved = 0, visible = false, last = 0, idle = 0;
+  let cw = 260, pitch = 290, half = 1, R = 400, arcStep = 0.5;
+  function measure() {
+    const W = wrap.clientWidth, narrow = W < 760;
+    half = narrow ? 0 : 1;                                   // 3 flat on desktop, 1 on phones
+    const flat = half * 2 + 1;
+    cw = narrow ? Math.min(220, W * 0.56) : Math.max(190, Math.min(300, W * 0.17));
+    const gap = Math.round(cw * 0.12);
+    pitch = cw + gap;
+    const edge = half * pitch;                               // centre x of the outermost flat phone
+    // first side phone sits just clear of the flat ones, the second reaches the page edge
+    const D = W / 2 - edge - cw * 0.15, ca = Math.max(0.2, Math.min(0.95, D / (1.8 * pitch)));
+    arcStep = Math.acos(ca); R = (0.9 * pitch) / Math.sin(arcStep);
+    wrap.style.setProperty('--cw', cw + 'px');
+    wrap.style.height = Math.round(cw * 16 / 9 + 120) + 'px';
+    wrap.dataset.flat = flat;
+  }
   function layout() {
-    items = $$('.reel', ring);
-    const n = Math.max(items.length, 1), w = items[0]?.offsetWidth || 232;
-    step = 360 / n;
-    radius = Math.round((w + 46) / (2 * Math.tan(Math.PI / n)));
+    items = $$('.reel', ring); n = Math.max(items.length, 1);
     items.forEach((el, i) => {
       el.setAttribute('role', 'listitem');
+      if (el.dataset.bound) return; el.dataset.bound = 1;
       el.addEventListener('click', (e) => {
         if (moved > 6) { e.preventDefault(); return; }
         if (!el.classList.contains('front')) { e.preventDefault(); spinTo(i); }
       });
     });
-    paint();
+    measure(); paint();
   }
   const scrollTurn = () => {
     if (reduce) return 0;
     const r = wrap.getBoundingClientRect(), vh = innerHeight;
-    return ((vh - r.top) / (vh + r.height)) * 140;  // up to 140 degrees as the section scrolls past
+    return ((vh - r.top) / (vh + r.height)) * 3;           // about three reels as the section scrolls past
   };
+  const wrapP = (p) => ((p % n) + n * 1.5) % n - n / 2;      // signed distance, wrapped round the ring
   function paint() {
-    const base = rot + scrollTurn(); let best = -2, bestEl = null;
+    const base = pos + scrollTurn();
     items.forEach((el, i) => {
-      const a = i * step - base, rad = a * Math.PI / 180, facing = Math.cos(rad);
-      el.style.transform = `translateZ(${-radius}px) rotateY(${a.toFixed(2)}deg) translateZ(${radius}px)`;
-      el.style.opacity = (0.18 + 0.82 * Math.max(0, facing) ** 1.6).toFixed(3);
-      el.style.zIndex = Math.round(facing * 100) + 100;
-      el.tabIndex = -1; el.classList.remove('front');
-      if (facing > best) { best = facing; bestEl = el; }
+      const p = wrapP(i - base), ap = Math.abs(p), sg = p < 0 ? -1 : 1;
+      let x, z = 0, ry = 0, op = 1;
+      if (ap <= half) {
+        x = p * pitch;                                       // flat, facing straight out
+      } else {
+        const s = ap - half, th = Math.min(s * arcStep, Math.PI * 0.95);
+        x = sg * (half * pitch + R * Math.sin(th));
+        z = -R * (1 - Math.cos(th));
+        ry = sg * th * 180 / Math.PI;
+        op = Math.max(0, 1 - Math.max(0, th - 0.35) / 1.5);
+      }
+      el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+      el.style.opacity = op.toFixed(3);
+      el.style.zIndex = Math.round(200 - ap * 10);
+      el.style.visibility = op < 0.02 ? 'hidden' : '';
+      const front = ap <= half + 0.5;
+      el.classList.toggle('front', front); el.tabIndex = front ? 0 : -1;
     });
-    if (bestEl) { bestEl.classList.add('front'); bestEl.tabIndex = 0; }
   }
-  function spinTo(i) {
-    const base = scrollTurn(), want = i * step - base;
-    target = rot + (((want - rot) % 360) + 540) % 360 - 180; idle = 0;
-  }
-  const nearest = () => { const base = scrollTurn(); const k = Math.round((rot + base) / step); target = k * step - base; };
-  $('#cylPrev').addEventListener('click', () => { nearest(); target -= step; idle = 0; });
-  $('#cylNext').addEventListener('click', () => { nearest(); target += step; idle = 0; });
-  wrap.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, rot }; moved = 0; vel = 0; wrap.classList.add('dragging'); wrap.setPointerCapture(e.pointerId); });
-  wrap.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); const nr = drag.rot - dx * 0.22; vel = nr - rot; rot = target = nr; idle = 0; });
-  const up = () => { if (!drag) return; drag = null; wrap.classList.remove('dragging'); target = rot + vel * 10; const base = scrollTurn(); target = Math.round((target + base) / step) * step - base; };
+  function spinTo(i) { const base = scrollTurn(); target = pos + wrapP(i - (pos + base)); idle = 0; }
+  const nearest = () => { const base = scrollTurn(); target = Math.round(pos + base) - base; };
+  $('#cylPrev').addEventListener('click', () => { nearest(); target -= 1; idle = 0; });
+  $('#cylNext').addEventListener('click', () => { nearest(); target += 1; idle = 0; });
+  wrap.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, pos }; moved = 0; vel = 0; wrap.classList.add('dragging'); wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); const np = drag.pos - dx / pitch; vel = np - pos; pos = target = np; idle = 0; });
+  const up = () => { if (!drag) return; drag = null; wrap.classList.remove('dragging'); const base = scrollTurn(); target = Math.round(pos + vel * 8 + base) - base; };
   wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
-  wrap.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); rot = target = rot + e.deltaX * 0.15; idle = 0; } }, { passive: false });
+  wrap.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); pos = target = pos + e.deltaX / pitch * 0.6; idle = 0; } }, { passive: false });
   wrap.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { $('#cylNext').click(); e.preventDefault(); } if (e.key === 'ArrowLeft') { $('#cylPrev').click(); e.preventDefault(); } });
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(wrap);
   function tick(t) {
@@ -99,15 +121,15 @@ const cylinder = (() => {
     if (visible && items.length) {
       idle += dt;
       if (!drag) {
-        if (!reduce && idle > 4) target += dt * 6;  // slow drift after 4 s without input
-        rot += (target - rot) * Math.min(1, dt * 6);
+        if (!reduce && idle > 4) target += dt * 0.18;        // slow drift after 4 s without input
+        pos += (target - pos) * Math.min(1, dt * 6);
       }
       paint();
     }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-  addEventListener('resize', () => layout());
+  addEventListener('resize', () => { measure(); paint(); });
   return { layout };
 })();
 
@@ -294,7 +316,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230a'), import('./bowl.js?v=20261230a')])
+  Promise.all([import('./globe.js?v=20261230c'), import('./bowl.js?v=20261230c')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);

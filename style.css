@@ -248,11 +248,11 @@ body.ready .stage::after{opacity:0}
 @media (prefers-reduced-motion:reduce){.place{opacity:1;transform:none}}
 
 /* ---------- latest reels on a 3D cylinder ---------- */
-.cyl-wrap{position:relative;height:clamp(560px,64vw,700px);perspective:1700px;perspective-origin:50% 38%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cyl-wrap{position:relative;height:620px;perspective:1600px;perspective-origin:50% 40%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .cyl-wrap.dragging{cursor:grabbing}
 .cyl{position:absolute;left:50%;top:24px;width:0;height:0;transform-style:preserve-3d}
-.cyl .reel{position:absolute;left:-116px;top:0;width:232px;will-change:transform,opacity;transform-style:preserve-3d}
+.cyl .reel{position:absolute;left:calc(var(--cw,260px) / -2);top:0;width:var(--cw,260px);will-change:transform,opacity;transform-style:preserve-3d}
 .cyl .reel .phone-card{transition:box-shadow .8s var(--ease)}
 .cyl .reel:hover .phone-card{transform:none}
 .cyl .reel.front .phone-card{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 50px 70px -30px rgba(26,22,18,.6),0 18px 26px -14px rgba(26,22,18,.4)}
@@ -264,6 +264,14 @@ body.ready .stage::after{opacity:0}
 .round-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;transition:transform .5s var(--ease),background .4s}
 .round-btn:hover{transform:scale(1.06);background:rgba(26,22,18,.06)}.round-btn:active{transform:scale(.95)}
 .round-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-@media (max-width:760px){.cyl .reel{left:-90px;width:180px}.cyl-wrap{height:520px}}
+
 .place .meta .when{display:block;margin-top:2px}
 .path-btns{justify-content:flex-start;margin-top:40px}
+
+/* ---------- legibility: reel names and the food hero text over the cover wall ---------- */
+.cyl .reel b{color:#1A1A1A;font-weight:600}
+.cyl .reel .pl{color:#4a443c}
+.fhero .hero-copy{position:relative;z-index:1}
+.fhero .hero-copy::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(243,239,232,.92) 35%,rgba(243,239,232,0) 100%)}
+.fhero .sub{color:#3d3832;font-weight:500}
