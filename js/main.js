@@ -281,6 +281,9 @@ let angle = 0, busy = false;
 const onBack = () => Math.round(angle / 180) % 2 === 1;
 function setSide(b) {
   $('#front').inert = b; $('#back').inert = !b;
+  // iPhone Safari can ignore backface-visibility inside scrolling faces and show the hidden side mirrored,
+  // so the side you're not on is fully hidden, not just turned away.
+  $('#front').classList.toggle('off', b); $('#back').classList.toggle('off', !b);
   document.body.classList.toggle('on-back', b);
   document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist at GE Aerospace';
   $('meta[name="theme-color"]').content = b ? '#F3EFE8' : '#000000';
@@ -297,6 +300,9 @@ function flip() {
   const b = !onBack(), a0 = angle, a1 = angle + 180;
   scenes.globe?.setActive(true); scenes.bowl?.setActive(true);
   swapLabel(b);
+  $('#front').classList.remove('off'); $('#back').classList.remove('off');
+  const outgoing = b ? $('#front') : $('#back');
+  if (!reduce) setTimeout(() => outgoing.classList.add('off'), 800);  // edge-on at the halfway point
   const done = () => {
     angle = a1 % 360; flipper.style.transform = `rotateY(${angle}deg)`; busy = false; setSide(b);
     history.replaceState(null, '', b ? '#food-asylum' : location.pathname);
@@ -346,7 +352,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230o'), import('./bowl.js?v=20261230o')])
+  Promise.all([import('./globe.js?v=20261230p'), import('./bowl.js?v=20261230p')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
