@@ -275,3 +275,8 @@ body.ready .stage::after{opacity:0}
 .fhero .hero-copy::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(243,239,232,.92) 35%,rgba(243,239,232,0) 100%)}
 .fhero .sub{color:#3d3832;font-weight:500}
+
+/* experience and education lists */
+.path .edu-h{margin-top:clamp(70px,10vw,130px)}
+.roles .skills{margin-top:8px;font-size:15px;color:var(--mute)}
+.front.t-light .top{mix-blend-mode:normal;color:#000}
