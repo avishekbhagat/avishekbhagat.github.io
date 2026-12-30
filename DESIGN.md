@@ -13,12 +13,21 @@ One page, two sides, joined by a 3D flip.
 |---|---|
 | Hero: name, one-line role, two buttons, rising globe | Hero: serif title, one line, follow button, 3D ramen bowl |
 | Pinned story: four lines reveal one at a time, three floating finance cards | Pinned photo: a framed photo grows to full screen, phone and stat chips float past |
-| Selected work: swipeable dark panels | Latest reels: swipeable 9:16 cards |
+| Selected work: swipeable dark panels | Latest reels: phone-framed 9:16 cards |
 | Experience: page fades to light grey | Numbers: page fades to charcoal, counters |
 | Let's talk: huge centred line, contact buttons | Recent plates: swipeable 4:5 cards |
 | | Bring me to your table: collab contact |
 
 The sticky bar at the bottom flips between sides on both. The `F` key flips too. `#food-asylum` opens the back side directly.
+
+## Approved changes since the lock (30 December 2026)
+
+Avishek asked for these, so they are part of the template now:
+
+- Reels and Most watched show the whole 9:16 cover inside a phone frame (`.phone-card`) that tilts in 3D on hover. Most watched adds large outlined rank numerals.
+- A faint, slowly drifting wall of reel covers sits behind the Food Asylum hero at 13% opacity (`.cover-wall`).
+- New section after Most watched: **Where I'd send you**, a searchable, filterable guide to every place filmed since 2022 (`data/guide.json`), 12 cards at a time.
+- The collab section lists the top 20 brands and offers email, WhatsApp, Instagram and YouTube (coming soon).
 
 ## Colour
 

@@ -4,10 +4,10 @@
   "followers": 26100,
   "following": 566,
   "posts": 560,
-  "reels": 80,
-  "totalViews": 12157960,
-  "avgViews": 151975,
-  "topViews": 490000,
+  "reels": 414,
+  "totalViews": 40815022,
+  "avgViews": 99066,
+  "topViews": 4200000,
   "reach30": null,
   "engaged30": null,
   "latest": [
@@ -68,6 +68,15 @@
   ],
   "top": [
     {
+      "code": "C6v6So_IhlT",
+      "url": "https://www.instagram.com/reel/C6v6So_IhlT/",
+      "title": "Biryani Bandhan: unlimited biryani combo",
+      "date": "2024-05-09",
+      "views": 4200000,
+      "likes": 136000,
+      "comments": 198
+    },
+    {
       "code": "DZPhxi4ygxH",
       "url": "https://www.instagram.com/reel/DZPhxi4ygxH/",
       "title": "Zaatar: ₹499 unlimited non-veg platter",
@@ -75,6 +84,15 @@
       "views": 490000,
       "likes": 6102,
       "comments": 43
+    },
+    {
+      "code": "DC6ukTLtHSS",
+      "url": "https://www.instagram.com/reel/DC6ukTLtHSS/",
+      "title": "The Chocolate Room, Whitefield",
+      "date": "2024-11-28",
+      "views": 485000,
+      "likes": 219,
+      "comments": 1
     },
     {
       "code": "DY5Sx3eS_nD",
@@ -86,6 +104,15 @@
       "comments": 0
     },
     {
+      "code": "DRUiUPRDVNt",
+      "url": "https://www.instagram.com/reel/DRUiUPRDVNt/",
+      "title": "Karnataka Food Festival, Forum South",
+      "date": "2025-11-21",
+      "views": 446000,
+      "likes": 1150,
+      "comments": 2
+    },
+    {
       "code": "DZyFx5MyohR",
       "url": "https://www.instagram.com/reel/DZyFx5MyohR/",
       "title": "Pizza Hut: free surprise gifts",
@@ -93,33 +120,6 @@
       "views": 444000,
       "likes": 1345,
       "comments": 6
-    },
-    {
-      "code": "DfQGuxLysTR",
-      "url": "https://www.instagram.com/reel/DfQGuxLysTR/",
-      "title": "Kebshack's Nashville chicken shawarma",
-      "date": "2026-11-02",
-      "views": 424000,
-      "likes": 2400,
-      "comments": 16
-    },
-    {
-      "code": "Daj3vN-yNLa",
-      "url": "https://www.instagram.com/reel/Daj3vN-yNLa/",
-      "title": "Fresh Catch seafood, Hennur",
-      "date": "2026-07-08",
-      "views": 319000,
-      "likes": 1448,
-      "comments": 17
-    },
-    {
-      "code": "DcpyMTGyCBn",
-      "url": "https://www.instagram.com/reel/DcpyMTGyCBn/",
-      "title": "BLR Brewing Co., Yelahanka",
-      "date": "2026-08-29",
-      "views": 295000,
-      "likes": 944,
-      "comments": 18
     }
   ]
 }

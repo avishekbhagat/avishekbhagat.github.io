@@ -43,11 +43,11 @@ function loadInto(ph) {
 // ---------- build rails ----------
 // ---------- Instagram content: data/instagram.json (updated daily), with the lists above as a fallback ----------
 const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
-const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? r.likes.toLocaleString('en-IN') + ' likes' : '', r.comments ? r.comments + (r.comments === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(', ');
+const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? (r.likes >= 10000 ? short(r.likes) : r.likes.toLocaleString('en-IN')) + ' likes' : '', r.comments ? r.comments + (r.comments === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(', ');
 function renderRails(latest, top) {
-  $('#reelRail').innerHTML = latest.map((r) => `<a class="reel" href="${r.url || IG(r.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${r.code || r.id}.jpg"></div></div><b></b><span class="pl"></span></a>`).join('');
+  $('#reelRail').innerHTML = latest.map((r) => `<a class="reel" href="${r.url || IG(r.id)}" target="_blank" rel="noopener"><div class="phone-card"><div class="screen"><div class="ph" data-img="images/reel-${r.code || r.id}.jpg"></div></div></div><b></b><span class="pl"></span></a>`).join('');
   $$('#reelRail .reel').forEach((a, i) => { const r = latest[i]; $('b', a).textContent = r.title; $('.pl', a).textContent = r.stats || statLine(r); $('.ph', a).textContent = r.title; a.setAttribute('aria-label', 'Watch on Instagram: ' + r.title); });
-  $('#plateRail').innerHTML = top.map((p) => `<a class="plate" href="${p.url || IG(p.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${p.code || p.id}.jpg"></div></div><span class="cap"><b></b><span></span></span></a>`).join('');
+  $('#plateRail').innerHTML = top.map((p, i) => `<a class="plate" href="${p.url || IG(p.id)}" target="_blank" rel="noopener"><span class="rank" aria-hidden="true">${i + 1}</span><span class="stack"><span class="phone-card"><span class="screen"><span class="ph" data-img="images/reel-${p.code || p.id}.jpg"></span></span></span><span class="cap"><b></b><span></span></span></span></a>`).join('');
   $$('#plateRail .plate').forEach((f, i) => { const p = top[i]; const t = p.title || p.dish; $('b', f).textContent = t; $('.cap span', f).textContent = p.place || statLine(p); $('.ph', f).textContent = t; f.setAttribute('aria-label', 'Watch on Instagram: ' + t); });
   $$('#reelRail .ph[data-img], #plateRail .ph[data-img]').forEach(loadInto);
 }
@@ -231,3 +231,46 @@ if (webgl) {
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
 } else { $('#globe').hidden = true; $('#bowl').hidden = true; ready(); }
+
+// ---------- Recommendations guide, top brands and the faint cover wall (data/guide.json) ----------
+const GUIDE_TYPES = ['All', 'Cafés and desserts', 'Breweries and bars', 'Indian and biryani', 'Global flavours', 'Quick bites and deals'];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((g) => {
+  if (!g) return;
+  // top brands
+  $('#brandList').innerHTML = (g.brands || []).slice(0, 20).map((b) => `<li>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)}</li>`).join('');
+  // faint wall of covers: 7 columns, each doubled so the drift loops seamlessly
+  const thumbs = (g.places || []).filter((p) => p.thumb).slice(0, 49).map((p) => p.thumb);
+  if (thumbs.length >= 14) {
+    const cols = Array.from({ length: 7 }, (_, c) => thumbs.filter((_, i) => i % 7 === c));
+    $('#coverWall').innerHTML = cols.map((col) => `<div class="col">${[...col, ...col].map((t) => `<img src="${esc(t)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`).join('');
+  }
+  // guide
+  const places = g.places || [], grid = $('#guideGrid'), more = $('#guideMore'), count = $('#guideCount'), search = $('#guideSearch');
+  let type = 'All', q = '', shown = 12;
+  const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: $('#back'), threshold: 0.1 });
+  $('#guideChips').innerHTML = GUIDE_TYPES.map((t) => `<button type="button" class="chip-f" aria-pressed="${t === 'All'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $$('#guideChips .chip-f').forEach((b) => b.addEventListener('click', () => { type = b.dataset.t; shown = 12; $$('#guideChips .chip-f').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); shown = 12; draw(); });
+  more.addEventListener('click', () => { shown += 12; draw(true); });
+  function draw(keep) {
+    const list = places.filter((p) => (type === 'All' || p.type === type) && (!q || [p.name, p.area, p.take, p.tip, p.type].join(' ').toLowerCase().includes(q)));
+    count.textContent = list.length ? `${list.length} place${list.length === 1 ? '' : 's'}` : 'No places match that. Try another dish or area, or clear the search.';
+    const from = keep ? grid.children.length : 0;
+    if (!keep) grid.innerHTML = '';
+    grid.insertAdjacentHTML('beforeend', list.slice(from, shown).map((p) => `
+      <article class="place">
+        <a class="thumb" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Watch the reel about ${esc(p.name)}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">` : ''}</a>
+        <div>
+          <h3>${esc(p.name)}</h3>
+          <p class="meta">${esc([p.area, p.type].filter(Boolean).join(', '))}</p>
+          <p class="take">${esc(p.take)}</p>
+          ${p.tip ? `<p class="tip">${esc(p.tip)}</p>` : ''}
+          <a class="watch" href="${esc(p.url)}" target="_blank" rel="noopener">Watch the reel${p.views ? `, ${esc(p.views)} views` : ''}</a>
+        </div>
+      </article>`).join(''));
+    $$('.place:not(.in)', grid).forEach((el) => io.observe(el));
+    more.parentElement.hidden = shown >= list.length;
+  }
+  draw();
+}).catch(() => {});
