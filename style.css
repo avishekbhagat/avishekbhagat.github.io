@@ -280,3 +280,26 @@ body.ready .stage::after{opacity:0}
 .path .edu-h{margin-top:clamp(70px,10vw,130px)}
 .roles .skills{margin-top:8px;font-size:15px;color:var(--mute)}
 .front.t-light .top{mix-blend-mode:normal;color:#000}
+
+/* "What I do": all three panels fit across on wider screens */
+@media (min-width:900px){
+  #f-work .panel{width:calc((min(100vw,1440px) - 2 * clamp(20px,5vw,72px) - 40px) / 3);max-width:420px;padding:22px;border-radius:24px}
+  #f-work .panel-art{height:170px;margin-bottom:22px;border-radius:14px}
+  #f-work .panel h3{font-size:clamp(22px,1.8vw,28px)}
+  #f-work .panel p{font-size:16px}
+  #f-work .rail{justify-content:center}
+  #f-work .rail-hint{display:none}
+}
+
+/* Experience and Education: compact, side by side on wider screens */
+#f-path h2{font-size:clamp(40px,5vw,72px)}
+#f-path .roles li{grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:18px;padding:20px 0}
+#f-path .roles h3{font-size:clamp(19px,1.5vw,23px);letter-spacing:-.02em;line-height:1.25}
+#f-path .roles p{font-size:15px;margin-top:4px}
+#f-path .roles .skills{font-size:13px;margin-top:6px}
+#f-path .yr{font-size:14px}
+@media (min-width:1000px){
+  #f-path .path-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:start}
+  #f-path .edu-h{margin-top:0}
+}
+@media (max-width:999px){#f-path .edu-h{margin-top:64px}}
