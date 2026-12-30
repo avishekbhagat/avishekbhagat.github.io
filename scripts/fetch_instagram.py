@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 API = "https://graph.instagram.com/v21.0"
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LATEST_N, TOP_N, MAX_MEDIA = 6, 6, 200
+LATEST_N, TOP_N, MAX_MEDIA = 10, 6, 500
 
 
 def get(url, params=None):

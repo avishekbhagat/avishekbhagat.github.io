@@ -44,12 +44,80 @@ function loadInto(ph) {
 // ---------- Instagram content: data/instagram.json (updated daily), with the lists above as a fallback ----------
 const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
 const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? (r.likes >= 10000 ? short(r.likes) : r.likes.toLocaleString('en-IN')) + ' likes' : '', r.comments ? r.comments + (r.comments === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(', ');
+// ---------- Latest reels as a 3D cylinder: spins with page scroll, drag, arrows and a slow idle drift ----------
+const cylinder = (() => {
+  const wrap = $('#cylWrap'), ring = $('#reelRail');
+  let items = [], step = 36, radius = 420, rot = 0, target = 0, vel = 0, drag = null, moved = 0, visible = false, last = 0, idle = 0;
+  const face = () => $('#back');
+  function layout() {
+    items = $$('.reel', ring);
+    const n = Math.max(items.length, 1), w = items[0]?.offsetWidth || 232;
+    step = 360 / n;
+    radius = Math.round((w + 46) / (2 * Math.tan(Math.PI / n)));
+    items.forEach((el, i) => {
+      el.setAttribute('role', 'listitem');
+      el.addEventListener('click', (e) => {
+        if (moved > 6) { e.preventDefault(); return; }
+        if (!el.classList.contains('front')) { e.preventDefault(); spinTo(i); }
+      });
+    });
+    paint();
+  }
+  const scrollTurn = () => {
+    if (reduce) return 0;
+    const r = wrap.getBoundingClientRect(), vh = innerHeight;
+    return ((vh - r.top) / (vh + r.height)) * 140;  // up to 140 degrees as the section scrolls past
+  };
+  function paint() {
+    const base = rot + scrollTurn(); let best = -2, bestEl = null;
+    items.forEach((el, i) => {
+      const a = i * step - base, rad = a * Math.PI / 180, facing = Math.cos(rad);
+      el.style.transform = `translateZ(${-radius}px) rotateY(${a.toFixed(2)}deg) translateZ(${radius}px)`;
+      el.style.opacity = (0.18 + 0.82 * Math.max(0, facing) ** 1.6).toFixed(3);
+      el.style.zIndex = Math.round(facing * 100) + 100;
+      el.tabIndex = -1; el.classList.remove('front');
+      if (facing > best) { best = facing; bestEl = el; }
+    });
+    if (bestEl) { bestEl.classList.add('front'); bestEl.tabIndex = 0; }
+  }
+  function spinTo(i) {
+    const base = scrollTurn(), want = i * step - base;
+    target = rot + (((want - rot) % 360) + 540) % 360 - 180; idle = 0;
+  }
+  const nearest = () => { const base = scrollTurn(); const k = Math.round((rot + base) / step); target = k * step - base; };
+  $('#cylPrev').addEventListener('click', () => { nearest(); target -= step; idle = 0; });
+  $('#cylNext').addEventListener('click', () => { nearest(); target += step; idle = 0; });
+  wrap.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, rot }; moved = 0; vel = 0; wrap.classList.add('dragging'); wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); const nr = drag.rot - dx * 0.22; vel = nr - rot; rot = target = nr; idle = 0; });
+  const up = () => { if (!drag) return; drag = null; wrap.classList.remove('dragging'); target = rot + vel * 10; const base = scrollTurn(); target = Math.round((target + base) / step) * step - base; };
+  wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+  wrap.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); rot = target = rot + e.deltaX * 0.15; idle = 0; } }, { passive: false });
+  wrap.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { $('#cylNext').click(); e.preventDefault(); } if (e.key === 'ArrowLeft') { $('#cylPrev').click(); e.preventDefault(); } });
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(wrap);
+  function tick(t) {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    if (visible && items.length) {
+      idle += dt;
+      if (!drag) {
+        if (!reduce && idle > 4) target += dt * 6;  // slow drift after 4 s without input
+        rot += (target - rot) * Math.min(1, dt * 6);
+      }
+      paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => layout());
+  return { layout };
+})();
+
 function renderRails(latest, top) {
   $('#reelRail').innerHTML = latest.map((r) => `<a class="reel" href="${r.url || IG(r.id)}" target="_blank" rel="noopener"><div class="phone-card"><div class="screen"><div class="ph" data-img="images/reel-${r.code || r.id}.jpg"></div></div></div><b></b><span class="pl"></span></a>`).join('');
   $$('#reelRail .reel').forEach((a, i) => { const r = latest[i]; $('b', a).textContent = r.title; $('.pl', a).textContent = r.stats || statLine(r); $('.ph', a).textContent = r.title; a.setAttribute('aria-label', 'Watch on Instagram: ' + r.title); });
   $('#plateRail').innerHTML = top.map((p, i) => `<a class="plate" href="${p.url || IG(p.id)}" target="_blank" rel="noopener"><span class="rank" aria-hidden="true">${i + 1}</span><span class="stack"><span class="phone-card"><span class="screen"><span class="ph" data-img="images/reel-${p.code || p.id}.jpg"></span></span></span><span class="cap"><b></b><span></span></span></span></a>`).join('');
   $$('#plateRail .plate').forEach((f, i) => { const p = top[i]; const t = p.title || p.dish; $('b', f).textContent = t; $('.cap span', f).textContent = p.place || statLine(p); $('.ph', f).textContent = t; f.setAttribute('aria-label', 'Watch on Instagram: ' + t); });
   $$('#reelRail .ph[data-img], #plateRail .ph[data-img]').forEach(loadInto);
+  cylinder.layout();
 }
 function setNum(i, value, label) {
   const el = $$('#b-numbers .num')[i]; if (!el || value == null) return;

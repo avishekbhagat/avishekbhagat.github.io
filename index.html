@@ -141,8 +141,14 @@
 
         <section class="rail-sec" id="b-reels">
           <h2 class="serif" data-split>Latest reels</h2>
-          <div class="rail reels" id="reelRail" data-rail></div>
-          <p class="rail-hint">Drag or swipe for more</p>
+          <div class="cyl-wrap" id="cylWrap">
+            <div class="cyl" id="reelRail" role="list"></div>
+          </div>
+          <div class="cyl-ctrl">
+            <button class="round-btn" id="cylPrev" type="button" aria-label="Previous reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <p class="rail-hint" id="cylHint">Scroll, drag or use the arrows to spin</p>
+            <button class="round-btn" id="cylNext" type="button" aria-label="Next reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
         </section>
 
         <section class="numbers" id="b-numbers" data-theme="dark">

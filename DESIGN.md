@@ -24,6 +24,7 @@ The sticky bar at the bottom flips between sides on both. The `F` key flips too.
 
 Avishek asked for these, so they are part of the template now:
 
+- Latest reels sit on a 3D cylinder (`#cylWrap`): it turns up to 140° as the section scrolls past, spins with drag, swipe or the arrow buttons, snaps to the nearest reel, and drifts slowly after 4 s idle. The front reel shows its title and numbers. Ten latest reels.
 - Reels and Most watched show the whole 9:16 cover inside a phone frame (`.phone-card`) that tilts in 3D on hover. Most watched adds large outlined rank numerals.
 - A faint, slowly drifting wall of reel covers sits behind the Food Asylum hero at 13% opacity (`.cover-wall`).
 - New section after Most watched: **Where I'd send you**, a searchable, filterable guide to every place filmed since 2022 (`data/guide.json`), 12 cards at a time.
