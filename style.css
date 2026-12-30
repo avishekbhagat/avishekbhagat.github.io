@@ -303,3 +303,4 @@ body.ready .stage::after{opacity:0}
   #f-path .edu-h{margin-top:0}
 }
 @media (max-width:999px){#f-path .edu-h{margin-top:64px}}
+.panel .aside{margin-top:12px;color:#fff;opacity:.85;font-style:italic}
