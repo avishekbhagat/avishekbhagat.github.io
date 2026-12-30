@@ -209,7 +209,7 @@ const lines = $$('#f-story .story-line'), flA = $('.fl-a'), flB = $('.fl-b'), fl
 const plateFrame = $('#plateFrame'), plateShade = $('.plate-shade'), plateLine = $('.plate-line');
 const pfPhone = $('.pf-phone'), pfA = $('.pf-a'), pfB = $('.pf-b'), pfC = $('.pf-c'), pfD = $('.pf-d'), pfE = $('.pf-e');
 const platePh = $('#plateFrame > .ph');
-let irisG = 0;
+let plateT0 = 0;
 const smooth = (x) => x * x * (3 - 2 * x);  // gentle in and out
 
 function frontFrame() {
@@ -235,28 +235,29 @@ function backFrame() {
   bHero.style.transform = `translateY(${-hp * 120}px)`; bHero.style.opacity = 1 - hp * 1.3;
   scenes.bowl?.setScroll(hp);
   const p = sceneProg($('#b-plate'));
-  // focus pull: the photo fills the screen from the start, soft and slightly zoomed, and slowly comes into focus.
-  // irisG trails the scroll position, so it glides instead of tracking every wheel tick.
-  const want = reduce ? 1 : smooth(range(p, 0, 0.6));
-  irisG += (want - irisG) * (reduce ? 1 : 0.06);
-  const g = irisG;
+  // focus pull, played on time: one scroll into the scene starts it, then it eases into focus by itself
+  // (about 2.6 s for the whole sequence), so it never needs a second scroll. Replays if you scroll back above it.
+  const rect = $('#b-plate').getBoundingClientRect(), now = performance.now();
+  if (rect.top > innerHeight * 0.9) plateT0 = 0;
+  else if (!plateT0 && rect.top < innerHeight * 0.5) plateT0 = now;
+  const t = reduce ? 1 : plateT0 ? clamp((now - plateT0) / 2600) : 0;
+  const g = smooth(range(t, 0, 0.6));
   plateFrame.style.clipPath = 'none'; plateFrame.style.webkitMaskImage = plateFrame.style.maskImage = 'none';
   if (platePh) {
     const blur = (1 - g) * 22;
     platePh.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px) brightness(${(0.85 + 0.15 * g).toFixed(3)})` : 'none';
     platePh.style.transform = `scale(${(1.08 - g * 0.08).toFixed(4)})`;
-    platePh.style.opacity = '1';
   }
-  plateShade.style.opacity = smooth(range(p, 0.5, 0.75)).toFixed(3);
-  const lp = smooth(range(p, 0.55, 0.78)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 24}px)`;
-  // slow parallax drift for the floating numbers
-  pfPhone.style.transform = `translate3d(0, ${(0.6 - p) * 200}px, 0) rotate(${3 - p * 5}deg)`;
-  pfA.style.transform = `translate3d(0, ${(0.6 - p) * 260}px, 0)`;
-  pfC.style.transform = `translate3d(0, ${(0.62 - p) * 180}px, 0)`;
-  pfD.style.transform = `translate3d(0, ${(0.65 - p) * 230}px, 0)`;
-  pfB.style.transform = `translate3d(0, ${(0.68 - p) * 150}px, 0)`;
-  pfE.style.transform = `translate3d(0, ${(0.7 - p) * 200}px, 0)`;
-  [pfPhone, pfA, pfC, pfD, pfB, pfE].forEach((f, i) => { const a = 0.4 + i * 0.04; f.style.opacity = (smooth(range(p, a, a + 0.14)) * (1 - smooth(range(p, 0.9, 1)))).toFixed(3); });
+  plateShade.style.opacity = smooth(range(t, 0.55, 0.85)).toFixed(3);
+  const lp = smooth(range(t, 0.68, 1)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 24}px)`;
+  // numbers fade up one after another, then drift gently with the scroll
+  const drift = (k) => (0.5 - p) * k;
+  const items = [[pfPhone, 200], [pfA, 160], [pfC, 120], [pfD, 150], [pfB, 100], [pfE, 130]];
+  items.forEach(([f, k], i) => {
+    const a = 0.42 + i * 0.07, o = smooth(range(t, a, a + 0.2)) * (1 - smooth(range(p, 0.92, 1)));
+    f.style.opacity = o.toFixed(3);
+    f.style.transform = `translate3d(0, ${(drift(k) + (1 - o) * 18).toFixed(1)}px, 0)` + (f === pfPhone ? ` rotate(${(2 - p * 4).toFixed(2)}deg)` : '');
+  });
   back.theme();
 }
 
@@ -331,7 +332,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230l'), import('./bowl.js?v=20261230l')])
+  Promise.all([import('./globe.js?v=20261230n'), import('./bowl.js?v=20261230n')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);

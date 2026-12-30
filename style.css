@@ -89,7 +89,7 @@ h2.serif{letter-spacing:-.02em}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:13px;color:#cfcfcf}.chips .on{background:#fff;color:#000;border-color:#fff}
 
 /* back: plate scene */
-#b-plate{height:340vh}
+#b-plate{height:200vh}
 .plate-frame{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);border-radius:28px;overflow:hidden;background:#2a2622}
 .plate-frame .ph{position:absolute;inset:0}
 .plate-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 60%);opacity:0}
@@ -317,11 +317,7 @@ body.ready .stage::after{opacity:0}
 .fan .phone.back.r{transform:translateX(18%) rotate(7deg) scale(.9);transform-origin:50% 90%}
 .fan .front-ph{z-index:1}
 
-/* flip switch as a slim vertical tab on the right edge (wider screens); phones keep the bottom pill */
-@media (min-width:761px){
-  .dock{left:auto;right:0;top:50%;bottom:auto;transform:translate(140%,-50%)}
-  body.ready .dock{transform:translate(0,-50%)}
-  .dock-btn{writing-mode:vertical-rl;flex-direction:row;gap:14px;padding:12px 12px 20px;border-radius:18px 0 0 18px;font-size:14px;letter-spacing:.01em;box-shadow:0 18px 44px -16px rgba(0,0,0,.5)}
-  .dock-btn .coin{width:26px;height:26px}
-  .dock-btn:hover{transform:translateX(-4px)}
-}
+/* flip switch: a pill in the bottom-right corner */
+.dock{left:auto;right:clamp(16px,2.5vw,32px);bottom:clamp(16px,2.5vw,28px);transform:translateY(160%)}
+body.ready .dock{transform:translateY(0)}
+@media (max-width:760px){.dock-btn{font-size:14px;padding:8px 16px 8px 8px}.dock-btn .coin{width:26px;height:26px}}
