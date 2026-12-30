@@ -2,7 +2,7 @@
 
 This is Avishek Bhagat's personal site, served by GitHub Pages from `main`.
 
-The design template is **locked** (tag `v1.0-template`). Read `DESIGN.md` before changing anything.
+The design template is **locked** (snapshot branch `template-v1`, never push to it). Read `DESIGN.md` before changing anything.
 
 - Content changes are welcome: text, photos, projects, experience, numbers, links. Use the patterns in DESIGN.md's "Adding content" section so new items pick up the same look and motion.
 - Don't change colours, fonts, layout, section order, motion timings or the 3D scenes unless Avishek explicitly asks for a design change. If a request would need one, say so and ask first.

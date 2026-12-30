@@ -1,9 +1,9 @@
 # Design template: locked
 
-Locked on 30 December 2026 as **v1.0-template**. This file describes the look and motion of the site.
+Locked on 30 December 2026 as the **template-v1** branch. This file describes the look and motion of the site.
 Content (text, photos, projects, numbers) can change freely. The template below doesn't change unless Avishek asks for a redesign.
 
-To see the original locked version at any time: https://github.com/avishekbhagat/avishekbhagat.github.io/tree/v1.0-template
+To see the original locked version at any time: https://github.com/avishekbhagat/avishekbhagat.github.io/tree/template-v1
 
 ## Structure
 
