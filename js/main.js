@@ -177,6 +177,7 @@ $$('[data-rail]').forEach((rail) => {
 });
 
 // ---------- one controller per side ----------
+let navJump = 0;  // set when a nav link scrolls, so the photo-scene soft stop lets it pass
 function makeSide(face) {
   const content = $('.face-in', face);
   const lenis = reduce ? null : new Lenis({ wrapper: face, content, lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
@@ -184,6 +185,7 @@ function makeSide(face) {
   $$('[data-reveal],[data-split]', face).forEach((el) => io.observe(el));
   $$('a[href^="#"]', face).forEach((a) => a.addEventListener('click', (e) => {
     const t = $(a.getAttribute('href'), face); if (!t) return; e.preventDefault();
+    navJump = performance.now();
     lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView({ behavior: 'smooth' });
   }));
   const themed = $$('[data-theme]', face);
@@ -209,7 +211,7 @@ const lines = $$('#f-story .story-line'), flA = $('.fl-a'), flB = $('.fl-b'), fl
 const plateFrame = $('#plateFrame'), plateShade = $('.plate-shade'), plateLine = $('.plate-line');
 const pfPhone = $('.pf-phone'), pfA = $('.pf-a'), pfB = $('.pf-b'), pfC = $('.pf-c'), pfD = $('.pf-d'), pfE = $('.pf-e');
 const platePh = $('#plateFrame > .ph');
-let plateT0 = 0;
+let plateT0 = 0, plateGate = false, plateHold = 0, lastBackY = 0;
 const smooth = (x) => x * x * (3 - 2 * x);  // gentle in and out
 
 function frontFrame() {
@@ -238,6 +240,18 @@ function backFrame() {
   // focus pull, played on time: one scroll into the scene starts it, then it eases into focus by itself
   // (about 2.6 s for the whole sequence), so it never needs a second scroll. Replays if you scroll back above it.
   const rect = $('#b-plate').getBoundingClientRect(), now = performance.now();
+  // soft stop: a hard flick from the hero lands on the photo scene and holds while it comes into focus,
+  // then normal scrolling resumes. Re-arms once you scroll back up to the hero.
+  const sy = back.scrollY(), gate = sy + rect.top;
+  if (sy < gate - innerHeight * 0.6) plateGate = false;
+  if (!plateGate && sy >= gate - 1 && performance.now() - navJump < 2000) plateGate = true;
+  if (!plateGate && back.lenis && sy > lastBackY && sy >= gate - 1) {
+    plateGate = true;
+    back.lenis.scrollTo(gate, { immediate: true, force: true });
+    back.lenis.stop();
+    clearTimeout(plateHold); plateHold = setTimeout(() => { if (onBack()) back.lenis.start(); }, 1700);
+  }
+  lastBackY = sy;
   if (rect.top > innerHeight * 0.9) plateT0 = 0;
   else if (!plateT0 && rect.top < innerHeight * 0.5) plateT0 = now;
   const t = reduce ? 1 : plateT0 ? clamp((now - plateT0) / 2600) : 0;
@@ -332,7 +346,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230n'), import('./bowl.js?v=20261230n')])
+  Promise.all([import('./globe.js?v=20261230o'), import('./bowl.js?v=20261230o')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
