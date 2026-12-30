@@ -77,3 +77,4 @@ No accent colours on either side. The only colour comes from photos, the ramen b
 - New headings get `data-split` for the word reveal; new paragraphs and buttons get `data-reveal`.
 
 - Featured photo scene (`#b-plate`, 340vh): the photo fills the screen from the start, blurred, slightly dim and zoomed, and slowly comes into focus as you scroll, like a camera finding focus; the motion trails the scroll slightly so it glides. Numbers fade in one after another and drift slowly; the phone shows one reel in front with two peeking out behind.
+- The flip switch sits as a slim vertical tab on the right edge, halfway down (wider screens); on phones it stays a pill at the bottom.

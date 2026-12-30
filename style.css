@@ -316,3 +316,12 @@ body.ready .stage::after{opacity:0}
 .fan .phone.back.l{transform:translateX(-18%) rotate(-7deg) scale(.9);transform-origin:50% 90%}
 .fan .phone.back.r{transform:translateX(18%) rotate(7deg) scale(.9);transform-origin:50% 90%}
 .fan .front-ph{z-index:1}
+
+/* flip switch as a slim vertical tab on the right edge (wider screens); phones keep the bottom pill */
+@media (min-width:761px){
+  .dock{left:auto;right:0;top:50%;bottom:auto;transform:translate(140%,-50%)}
+  body.ready .dock{transform:translate(0,-50%)}
+  .dock-btn{writing-mode:vertical-rl;flex-direction:row;gap:14px;padding:12px 12px 20px;border-radius:18px 0 0 18px;font-size:14px;letter-spacing:.01em;box-shadow:0 18px 44px -16px rgba(0,0,0,.5)}
+  .dock-btn .coin{width:26px;height:26px}
+  .dock-btn:hover{transform:translateX(-4px)}
+}
