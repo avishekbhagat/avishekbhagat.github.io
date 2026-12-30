@@ -262,6 +262,7 @@ function backFrame() {
     platePh.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px) brightness(${(0.85 + 0.15 * g).toFixed(3)})` : 'none';
     platePh.style.transform = `scale(${(1.08 - g * 0.08).toFixed(4)})`;
   }
+  $('#back').classList.toggle('over-photo', rect.top < 70 && rect.bottom > 70);
   plateShade.style.opacity = smooth(range(t, 0.55, 0.85)).toFixed(3);
   const lp = smooth(range(t, 0.68, 1)); plateLine.style.opacity = lp.toFixed(3); plateLine.style.transform = `translateY(${(1 - lp) * 24}px)`;
   // numbers fade up one after another, then drift gently with the scroll
@@ -352,7 +353,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230p'), import('./bowl.js?v=20261230p')])
+  Promise.all([import('./globe.js?v=20261230q'), import('./bowl.js?v=20261230q')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
