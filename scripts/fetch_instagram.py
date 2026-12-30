@@ -6,7 +6,7 @@ from the Meta app's "API setup with Instagram login" page.
 
 Writes data/instagram.json and saves reel covers as images/reel-<code>.jpg.
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = "https://graph.instagram.com/v21.0"
@@ -18,8 +18,11 @@ LATEST_N, TOP_N, MAX_MEDIA = 6, 6, 200
 def get(url, params=None):
     params = dict(params or {}, access_token=TOKEN)
     full = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(full, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(full, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:  # re-raise without the URL, which contains the token
+        raise RuntimeError(f"Instagram API error {e.code} on {url.split('?')[0].replace(TOKEN, '***')}") from None
 
 
 def safe(fn, default=None):

@@ -1,5 +1,14 @@
 # Working on this repo
 
+## Security rule (from Avishek, non-negotiable)
+
+This repo is public. **Never commit anything that could expose or weaken access to Food Asylum's accounts**: no access tokens, passwords, app secrets, session cookies, login links, private insights exports, phone numbers or recovery details, not even temporarily, in any file, commit message, log or workflow output. Credentials only ever go in GitHub's encrypted Actions secrets. If keeping something safe would mean taking the website down, take it down. If a secret is ever committed by mistake, treat it as leaked: revoke it at Meta first, then remove it.
+
+- The Instagram token lives only in the `IG_TOKEN` Actions secret. Scripts must never print it, write it to a file, or put it in a URL that gets logged.
+- The daily workflow uses only official GitHub actions (`actions/checkout`, `actions/setup-python`). Don't add third-party actions to a workflow that can read secrets.
+- Ask for the narrowest Instagram permissions that work (read-only basic profile and insights). Never request publishing, messaging or comment-management permissions.
+
+
 This is Avishek Bhagat's personal site, served by GitHub Pages from `main`.
 
 The design template is **locked** (snapshot branch `template-v1`, never push to it). Read `DESIGN.md` before changing anything.
