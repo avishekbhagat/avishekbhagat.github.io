@@ -286,7 +286,7 @@ function setSide(b) {
   // so the side you're not on is fully hidden, not just turned away.
   $('#front').classList.toggle('off', b); $('#back').classList.toggle('off', !b);
   document.body.classList.toggle('on-back', b);
-  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, data scientist at GE Aerospace';
+  document.title = b ? 'Food Asylum by Avishek Bhagat' : 'Avishek Bhagat, Data Science Specialist at GE Aerospace';
   $('meta[name="theme-color"]').content = b ? '#F3EFE8' : '#000000';
   (b ? back : front).start(); (b ? front : back).stop();
   scenes.globe?.setActive(!b); scenes.bowl?.setActive(b);
@@ -353,7 +353,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230q'), import('./bowl.js?v=20261230q')])
+  Promise.all([import('./globe.js?v=20261230r'), import('./bowl.js?v=20261230r')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
