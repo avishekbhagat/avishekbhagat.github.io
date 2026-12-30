@@ -309,3 +309,10 @@ body.ready .stage::after{opacity:0}
 .iris-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 10px rgba(255,255,255,.08),inset 0 0 40px rgba(0,0,0,.35);pointer-events:none;z-index:2}
 #plateFrame > .ph{transform-origin:50% 45%;will-change:transform}
 .plate-frame{border-radius:0}
+
+/* photo scene: one reel in front, two tucked behind and peeking out either side */
+.fan{position:relative}
+.fan .phone.back{position:absolute;top:0;left:0;filter:brightness(.72) saturate(.9);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.fan .phone.back.l{transform:translateX(-18%) rotate(-7deg) scale(.9);transform-origin:50% 90%}
+.fan .phone.back.r{transform:translateX(18%) rotate(7deg) scale(.9);transform-origin:50% 90%}
+.fan .front-ph{z-index:1}
