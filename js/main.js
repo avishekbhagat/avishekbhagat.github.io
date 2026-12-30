@@ -4,23 +4,25 @@
 // =========================================================
 import Lenis from 'lenis';
 
-// Reels on the Food Asylum side. Put covers in images/ and paste each reel's link.
+// Reels on the Food Asylum side, newest first. Covers live in images/ as reel-<id>.jpg.
+// Numbers copied from Instagram on 30 Dec 2026; update them whenever you like.
+const IG = (id) => 'https://www.instagram.com/reel/' + id + '/';
 const REELS = [
-  { img: 'images/reel-1.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
-  { img: 'images/reel-2.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
-  { img: 'images/reel-3.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
-  { img: 'images/reel-4.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
-  { img: 'images/reel-5.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' },
-  { img: 'images/reel-6.jpg', title: '[Dish or place]', plays: '[VIEWS] plays', url: 'https://www.instagram.com/foodasylum__/reels/' }
+  { id: 'DhkFKpNRYBN', title: 'Kalyani Oota, Chikkaballapura', stats: 'Just posted' },
+  { id: 'DhU6yn8SSgF', title: "Wendy's, Koramangala", stats: '67.7K views, 282 likes, 3 comments' },
+  { id: 'DhSh-huSWB0', title: 'The Founders Brewery', stats: '99.8K views, 282 likes, 4 comments' },
+  { id: 'DhQPfRKyq_X', title: 'Candles Brewhouse, Hebbal', stats: '116K views, 426 likes' },
+  { id: 'Dg_6jusShn5', title: 'Chocoblast waffle cones', stats: '93.6K views, 329 likes, 9 comments' },
+  { id: 'Dgz6FMvSCvz', title: "Empire's grilled chicken on Ownly", stats: '92.2K views, 370 likes, 6 comments' }
 ];
-// Recent plates rail.
+// "Most watched" rail: the six reels with the most views.
 const PLATES = [
-  { img: 'images/food-1.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-2.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-3.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-4.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-5.jpg', dish: '[Dish]', place: '[Place, area]' },
-  { img: 'images/food-6.jpg', dish: '[Dish]', place: '[Place, area]' }
+  { id: 'DZPhxi4ygxH', dish: 'Zaatar: ₹499 unlimited non-veg platter', place: '490K views, 6,102 likes, 43 comments' },
+  { id: 'DY5Sx3eS_nD', dish: 'KFC: buy one bucket, get one free', place: '461K views, 3,118 likes' },
+  { id: 'DZyFx5MyohR', dish: 'Pizza Hut: free surprise gifts', place: '444K views, 1,345 likes, 6 comments' },
+  { id: 'DfQGuxLysTR', dish: "Kebshack's Nashville chicken shawarma", place: '424K views, 2,400 likes, 16 comments' },
+  { id: 'Daj3vN-yNLa', dish: 'Fresh Catch seafood, Hennur', place: '319K views, 1,448 likes, 17 comments' },
+  { id: 'DcpyMTGyCBn', dish: 'BLR Brewing Co., Yelahanka', place: '295K views, 944 likes, 18 comments' }
 ];
 
 // ---------------------------------------------------------
@@ -39,10 +41,10 @@ function loadInto(ph) {
 }
 
 // ---------- build rails ----------
-$('#reelRail').innerHTML = REELS.map((r, i) => `<a class="reel" href="${r.url}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="${r.img}">Add images/reel-${i + 1}.jpg</div></div><b></b><span class="pl"></span></a>`).join('');
-$$('#reelRail .reel').forEach((a, i) => { $('b', a).textContent = REELS[i].title; $('.pl', a).textContent = REELS[i].plays; a.setAttribute('aria-label', 'Watch reel: ' + REELS[i].title); });
-$('#plateRail').innerHTML = PLATES.map((p, i) => `<figure class="plate"><div class="media"><div class="ph" data-img="${p.img}">Add images/food-${i + 1}.jpg</div></div><figcaption><b></b><span></span></figcaption></figure>`).join('');
-$$('#plateRail .plate').forEach((f, i) => { $('b', f).textContent = PLATES[i].dish; $('span', f).textContent = PLATES[i].place; });
+$('#reelRail').innerHTML = REELS.map((r) => `<a class="reel" href="${IG(r.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${r.id}.jpg"></div></div><b></b><span class="pl"></span></a>`).join('');
+$$('#reelRail .reel').forEach((a, i) => { $('b', a).textContent = REELS[i].title; $('.pl', a).textContent = REELS[i].stats; $('.ph', a).textContent = REELS[i].title; a.setAttribute('aria-label', 'Watch on Instagram: ' + REELS[i].title); });
+$('#plateRail').innerHTML = PLATES.map((p) => `<a class="plate" href="${IG(p.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${p.id}.jpg"></div></div><span class="cap"><b></b><span></span></span></a>`).join('');
+$$('#plateRail .plate').forEach((f, i) => { $('b', f).textContent = PLATES[i].dish; $('.cap span', f).textContent = PLATES[i].place; $('.ph', f).textContent = PLATES[i].dish; f.setAttribute('aria-label', 'Watch on Instagram: ' + PLATES[i].dish); });
 $$('.ph[data-img]').forEach(loadInto);
 
 // ---------- split headings into words ----------
@@ -176,7 +178,7 @@ function countUp() {
   const nums = $$('[data-count]'), t0 = performance.now() + 500;
   const step = (now) => {
     const k = clamp((now - t0) / 1800), q = ease(k);
-    nums.forEach((n) => { const v = +n.dataset.count * q, s = n.dataset.suffix || ''; n.textContent = (s ? (k < 1 ? v.toFixed(1) : v.toFixed(0)) : Math.round(v)) + s; });
+    nums.forEach((n) => { const v = +n.dataset.count * q, s = n.dataset.suffix || '', dec = +(n.dataset.dec || 0); n.textContent = (s ? (k < 1 ? v.toFixed(1) : v.toFixed(dec)) : Math.round(v)) + s; });
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

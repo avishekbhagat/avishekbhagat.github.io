@@ -134,7 +134,9 @@ h2.serif{letter-spacing:-.02em}
 .plate{width:min(420px,78vw);margin:0}
 .plate .media{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden}
 .plate .media .ph{position:absolute;inset:0}
-.plate figcaption{margin-top:14px}.plate figcaption b{display:block;font-weight:500}.plate figcaption span{color:var(--mute);font-size:15px}
+.plate{display:block;color:var(--fg)}.plate .media{transition:transform .8s var(--ease)}.plate:hover .media{transform:scale(.97)}
+.plate .cap{display:block;margin-top:14px}.plate .cap b{display:block;font-weight:500}.plate .cap span{color:var(--mute);font-size:15px}
+.brands{margin-top:14px;font-size:16px}
 
 /* ---------- experience (light) ---------- */
 .path{padding:18vh clamp(20px,5vw,72px) 14vh}
