@@ -19,4 +19,12 @@ The design template is **locked** (snapshot branch `template-v1`, never push to 
 - Don't change colours, fonts, layout, section order, motion timings or the 3D scenes unless Avishek explicitly asks for a design change. If a request would need one, say so and ask first.
 - Keep it plain HTML, CSS and JavaScript with no build step. Libraries stay bundled in `vendor/`.
 - When you change `style.css` or any file in `js/`, bump the `?v=` stamp in `index.html` (two places) and in the `import()` calls in `js/main.js`, so visitors get the new files at once instead of a cached copy.
+## How changes go in (agreed with Avishek, 30 Dec 2026)
+
+- Never commit or push straight to `main`. Every change goes on its own branch named for what it does (for example `reels-cylinder-width`, `fix-hero-contrast`).
+- Open a pull request into `main` with: what changed and why, before and after screenshots for anything visual, and the local test result (both sides and the flip, no console errors).
+- Merge only when Avishek merges it himself or says to merge it. Use a normal merge or squash; delete the branch after.
+- Pushing to `main` deploys the live site within about a minute, so a merge is a release.
+- Never push to `template-v1`.
+
 - Before pushing, load the site through a local server (`python3 -m http.server`) and check both sides and the flip for console errors.
