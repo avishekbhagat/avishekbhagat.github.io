@@ -26,3 +26,9 @@ Plain HTML, CSS and JavaScript with no build step. Three.js (3D) and Lenis (smoo
 Search for `[` to find every placeholder: projects and tools, experience, email (both sides), Instagram reach, and photo captions and reel links in `js/main.js`.
 
 Every commit to `main` redeploys the site within a minute or two.
+
+## Instagram auto-update
+
+`.github/workflows/instagram.yml` runs `scripts/fetch_instagram.py` every morning (05:47 IST, or on demand from the Actions tab). It reads Food Asylum's reels, views, likes, comments and 30-day reach from Instagram's official API, saves new reel covers to `images/`, writes `data/instagram.json`, and commits only if something changed. The site reads that file on load.
+
+It needs one repository secret, **`IG_TOKEN`**: a long-lived Instagram access token from the Meta app ("API setup with Instagram login", then "Generate token"). Add it under Settings, Secrets and variables, Actions. Each run renews the token, so it keeps working as long as the job runs at least once every 60 days.

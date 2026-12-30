@@ -41,11 +41,33 @@ function loadInto(ph) {
 }
 
 // ---------- build rails ----------
-$('#reelRail').innerHTML = REELS.map((r) => `<a class="reel" href="${IG(r.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${r.id}.jpg"></div></div><b></b><span class="pl"></span></a>`).join('');
-$$('#reelRail .reel').forEach((a, i) => { $('b', a).textContent = REELS[i].title; $('.pl', a).textContent = REELS[i].stats; $('.ph', a).textContent = REELS[i].title; a.setAttribute('aria-label', 'Watch on Instagram: ' + REELS[i].title); });
-$('#plateRail').innerHTML = PLATES.map((p) => `<a class="plate" href="${IG(p.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${p.id}.jpg"></div></div><span class="cap"><b></b><span></span></span></a>`).join('');
-$$('#plateRail .plate').forEach((f, i) => { $('b', f).textContent = PLATES[i].dish; $('.cap span', f).textContent = PLATES[i].place; $('.ph', f).textContent = PLATES[i].dish; f.setAttribute('aria-label', 'Watch on Instagram: ' + PLATES[i].dish); });
+// ---------- Instagram content: data/instagram.json (updated daily), with the lists above as a fallback ----------
+const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? r.likes.toLocaleString('en-IN') + ' likes' : '', r.comments ? r.comments + ' comments' : ''].filter(Boolean).join(', ');
+function renderRails(latest, top) {
+  $('#reelRail').innerHTML = latest.map((r) => `<a class="reel" href="${r.url || IG(r.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${r.code || r.id}.jpg"></div></div><b></b><span class="pl"></span></a>`).join('');
+  $$('#reelRail .reel').forEach((a, i) => { const r = latest[i]; $('b', a).textContent = r.title; $('.pl', a).textContent = r.stats || statLine(r); $('.ph', a).textContent = r.title; a.setAttribute('aria-label', 'Watch on Instagram: ' + r.title); });
+  $('#plateRail').innerHTML = top.map((p) => `<a class="plate" href="${p.url || IG(p.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${p.code || p.id}.jpg"></div></div><span class="cap"><b></b><span></span></span></a>`).join('');
+  $$('#plateRail .plate').forEach((f, i) => { const p = top[i]; const t = p.title || p.dish; $('b', f).textContent = t; $('.cap span', f).textContent = p.place || statLine(p); $('.ph', f).textContent = t; f.setAttribute('aria-label', 'Watch on Instagram: ' + t); });
+  $$('#reelRail .ph[data-img], #plateRail .ph[data-img]').forEach(loadInto);
+}
+function setNum(i, value, label) {
+  const el = $$('#b-numbers .num')[i]; if (!el || value == null) return;
+  const b = $('b', el), s = short(value), m = s.match(/^([\d.]+)([KM]?)$/);
+  if (m) { b.dataset.count = m[1]; b.dataset.suffix = m[2]; b.dataset.dec = (m[1].split('.')[1] || '').length; } else b.textContent = s;
+  if (label) $('span', el).textContent = label;
+}
+renderRails(REELS, PLATES);
 $$('.ph[data-img]').forEach(loadInto);
+fetch('data/instagram.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((d) => {
+  if (!d || !d.latest?.length) return;
+  renderRails(d.latest, d.top?.length ? d.top : PLATES);
+  setNum(0, d.followers, 'followers');
+  setNum(1, d.totalViews, `views across ${d.reels} reels`);
+  setNum(2, d.avgViews, 'average views per reel');
+  if (d.reach30) setNum(3, d.reach30, 'accounts reached in the last 30 days'); else setNum(3, d.topViews, 'views on the most-watched reel');
+  const chips = $$('.pfloat .chip b'); if (chips[0]) chips[0].textContent = short(d.followers); if (chips[1]) chips[1].textContent = short(d.totalViews);
+}).catch(() => {});
 
 // ---------- split headings into words ----------
 $$('[data-split]').forEach((el) => {

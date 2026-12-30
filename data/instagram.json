@@ -1,0 +1,125 @@
+{
+  "updated": "2026-12-30",
+  "source": "manual snapshot, replaced daily by the GitHub Action once IG_TOKEN is set",
+  "followers": 26100,
+  "following": 566,
+  "posts": 560,
+  "reels": 80,
+  "totalViews": 12157960,
+  "avgViews": 151975,
+  "topViews": 490000,
+  "reach30": null,
+  "engaged30": null,
+  "latest": [
+    {
+      "code": "DhkFKpNRYBN",
+      "url": "https://www.instagram.com/reel/DhkFKpNRYBN/",
+      "title": "Kalyani Oota, Chikkaballapura",
+      "date": "2026-12-29",
+      "views": 60,
+      "likes": 5,
+      "comments": 0
+    },
+    {
+      "code": "DhU6yn8SSgF",
+      "url": "https://www.instagram.com/reel/DhU6yn8SSgF/",
+      "title": "Wendy's, Koramangala",
+      "date": "2026-12-24",
+      "views": 67700,
+      "likes": 282,
+      "comments": 3
+    },
+    {
+      "code": "DhSh-huSWB0",
+      "url": "https://www.instagram.com/reel/DhSh-huSWB0/",
+      "title": "The Founders Brewery",
+      "date": "2026-12-23",
+      "views": 99800,
+      "likes": 282,
+      "comments": 4
+    },
+    {
+      "code": "DhQPfRKyq_X",
+      "url": "https://www.instagram.com/reel/DhQPfRKyq_X/",
+      "title": "Candles Brewhouse, Hebbal",
+      "date": "2026-12-22",
+      "views": 116000,
+      "likes": 426,
+      "comments": 1
+    },
+    {
+      "code": "Dg_6jusShn5",
+      "url": "https://www.instagram.com/reel/Dg_6jusShn5/",
+      "title": "Chocoblast waffle cones",
+      "date": "2026-12-15",
+      "views": 93600,
+      "likes": 329,
+      "comments": 9
+    },
+    {
+      "code": "Dgz6FMvSCvz",
+      "url": "https://www.instagram.com/reel/Dgz6FMvSCvz/",
+      "title": "Empire's grilled chicken on Ownly",
+      "date": "2026-12-11",
+      "views": 92200,
+      "likes": 370,
+      "comments": 6
+    }
+  ],
+  "top": [
+    {
+      "code": "DZPhxi4ygxH",
+      "url": "https://www.instagram.com/reel/DZPhxi4ygxH/",
+      "title": "Zaatar: ₹499 unlimited non-veg platter",
+      "date": "2026-06-06",
+      "views": 490000,
+      "likes": 6102,
+      "comments": 43
+    },
+    {
+      "code": "DY5Sx3eS_nD",
+      "url": "https://www.instagram.com/reel/DY5Sx3eS_nD/",
+      "title": "KFC: buy one bucket, get one free",
+      "date": "2026-05-28",
+      "views": 461000,
+      "likes": 3118,
+      "comments": 0
+    },
+    {
+      "code": "DZyFx5MyohR",
+      "url": "https://www.instagram.com/reel/DZyFx5MyohR/",
+      "title": "Pizza Hut: free surprise gifts",
+      "date": "2026-06-19",
+      "views": 444000,
+      "likes": 1345,
+      "comments": 6
+    },
+    {
+      "code": "DfQGuxLysTR",
+      "url": "https://www.instagram.com/reel/DfQGuxLysTR/",
+      "title": "Kebshack's Nashville chicken shawarma",
+      "date": "2026-11-02",
+      "views": 424000,
+      "likes": 2400,
+      "comments": 16
+    },
+    {
+      "code": "Daj3vN-yNLa",
+      "url": "https://www.instagram.com/reel/Daj3vN-yNLa/",
+      "title": "Fresh Catch seafood, Hennur",
+      "date": "2026-07-08",
+      "views": 319000,
+      "likes": 1448,
+      "comments": 17
+    },
+    {
+      "code": "DcpyMTGyCBn",
+      "url": "https://www.instagram.com/reel/DcpyMTGyCBn/",
+      "title": "BLR Brewing Co., Yelahanka",
+      "date": "2026-08-29",
+      "views": 295000,
+      "likes": 944,
+      "comments": 18
+    }
+  ]
+}
