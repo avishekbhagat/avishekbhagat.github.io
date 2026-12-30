@@ -18,4 +18,5 @@ The design template is **locked** (snapshot branch `template-v1`, never push to 
 - Content changes are welcome: text, photos, projects, experience, numbers, links. Use the patterns in DESIGN.md's "Adding content" section so new items pick up the same look and motion.
 - Don't change colours, fonts, layout, section order, motion timings or the 3D scenes unless Avishek explicitly asks for a design change. If a request would need one, say so and ask first.
 - Keep it plain HTML, CSS and JavaScript with no build step. Libraries stay bundled in `vendor/`.
+- When you change `style.css` or any file in `js/`, bump the `?v=` stamp in `index.html` (two places) and in the `import()` calls in `js/main.js`, so visitors get the new files at once instead of a cached copy.
 - Before pushing, load the site through a local server (`python3 -m http.server`) and check both sides and the flip for console errors.
