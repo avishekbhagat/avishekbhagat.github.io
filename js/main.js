@@ -43,7 +43,7 @@ function loadInto(ph) {
 // ---------- build rails ----------
 // ---------- Instagram content: data/instagram.json (updated daily), with the lists above as a fallback ----------
 const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
-const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? r.likes.toLocaleString('en-IN') + ' likes' : '', r.comments ? r.comments + ' comments' : ''].filter(Boolean).join(', ');
+const statLine = (r) => !r.views || r.views < 1000 ? 'Just posted' : [short(r.views) + ' views', r.likes ? r.likes.toLocaleString('en-IN') + ' likes' : '', r.comments ? r.comments + (r.comments === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(', ');
 function renderRails(latest, top) {
   $('#reelRail').innerHTML = latest.map((r) => `<a class="reel" href="${r.url || IG(r.id)}" target="_blank" rel="noopener"><div class="media"><div class="ph" data-img="images/reel-${r.code || r.id}.jpg"></div></div><b></b><span class="pl"></span></a>`).join('');
   $$('#reelRail .reel').forEach((a, i) => { const r = latest[i]; $('b', a).textContent = r.title; $('.pl', a).textContent = r.stats || statLine(r); $('.ph', a).textContent = r.title; a.setAttribute('aria-label', 'Watch on Instagram: ' + r.title); });
