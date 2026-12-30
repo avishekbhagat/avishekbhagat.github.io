@@ -80,3 +80,5 @@ No accent colours on either side. The only colour comes from photos, the ramen b
 - The flip switch is a pill in the bottom-right corner on every screen size.
 - Soft stop: a hard scroll from the food hero lands on the photo scene and holds about 1.7 s while it comes into focus, then scrolling resumes. Nav-link jumps pass straight through. Re-arms when you scroll back to the hero.
 - Top bar colour comes from each section's theme (no blend mode, for Safari); it turns white over the full-screen photo. On phones it has a soft fade of the page colour so it never sits on text, and faces leave room at the bottom for the switch pill.
+- Images load lazily: only on the side being viewed, a little before they scroll into view (js/main.js `lazy()`). New images should use `.ph[data-img]` or call `lazy()` so they follow the same rule.
+- Share card: images/og.jpg (1200x630), icons: favicon.svg, favicon.ico, apple-touch-icon.png (the flip coin on black). If the domain changes, update og:url and og:image and regenerate the card's URL line.
