@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261230s">
+<link rel="stylesheet" href="style.css?v=20261231a">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "lenis": "./vendor/lenis.mjs" } }</script>
 </head>
 <body class="loading">
@@ -203,7 +203,7 @@
         <section class="contact" id="b-collab">
           <h2 class="huge serif" data-split>Bring me to your table.</h2>
           <p class="sub" data-reveal>Restaurants, cafés and food brands in Bengaluru: I'll visit, try the menu and tell my followers what I honestly think.</p>
-          <p class="sub brands" data-reveal>Close to 300 restaurants, cafés and food brands have worked with Food Asylum since 2019. These are the top 20 by views.</p>
+          <p class="sub brands" data-reveal>Close to 300 restaurants, cafés and food brands have worked with Food Asylum since 2019. These are the top 20 by views. Tap one to see how its reels did.</p>
           <ol class="brand-list" id="brandList" data-reveal></ol>
           <div class="btns" data-reveal>
             <a class="btn char" href="mailto:foodasylum70@gmail.com">Email foodasylum70@gmail.com</a>
@@ -223,6 +223,15 @@
   <button class="dock-btn" id="flipBtn"><span class="coin" aria-hidden="true"><i></i></span><span id="flipLabel">Off the clock: Food Asylum</span></button>
 </div>
 
-<script type="module" src="js/main.js?v=20261230s"></script>
+<script type="module" src="js/main.js?v=20261231a"></script>
+<dialog class="brand-card" id="brandCard" aria-labelledby="bcName" data-lenis-prevent>
+  <button class="bc-close" type="button" aria-label="Close">&times;</button>
+  <p class="bc-rank" id="bcRank"></p>
+  <h3 class="bc-name serif" id="bcName"></h3>
+  <p class="bc-sub" id="bcSub"></p>
+  <dl class="bc-stats" id="bcStats"></dl>
+  <ol class="bc-reels" id="bcReels"></ol>
+  <div class="bc-btns" id="bcBtns"></div>
+</dialog>
 </body>
 </html>
