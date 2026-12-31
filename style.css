@@ -160,7 +160,7 @@ h2.serif{letter-spacing:-.02em}
 
 /* ---------- contact ---------- */
 .contact{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16vh clamp(20px,5vw,72px) 0;position:relative}
-.foot{position:absolute;bottom:110px;left:0;right:0;margin:0;font-size:14px;color:var(--mute)}
+.foot{margin:56px 0 0;font-size:14px;color:var(--mute)}
 
 /* ---------- food hero ---------- */
 .fhero .hero-copy{padding-top:max(11vh,96px)}
@@ -196,7 +196,6 @@ body.ready .stage::after{opacity:0}
   .numbers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
   .panel-art{height:180px}
   .bowl-canvas{height:52vh}
-  .foot{bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -338,7 +337,6 @@ body.ready .dock{transform:translateY(0)}
   .fl{z-index:1}.fl .card{opacity:.55;transform:scale(.82);transform-origin:left top}
   /* contact: the email address fits on one line, footer flows under the buttons */
   .contact .btn{white-space:nowrap;font-size:14px;padding:0 20px;min-height:50px}
-  .foot{position:static;margin:48px 0 0}
   .contact{padding-bottom:40px}
   /* experience and education: dates above each role */
   #f-path .roles li{grid-template-columns:1fr;gap:4px;padding:18px 0}
@@ -351,3 +349,40 @@ body.ready .dock{transform:translateY(0)}
 /* same text rendering in Safari as in Chrome: no automatic text resizing on iPhone, no faux-bold serif */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-moz-osx-font-smoothing:grayscale;font-synthesis-weight:none}
+
+/* top-20 brands open an engagement card */
+.brand-btn{all:unset;cursor:pointer;flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px}
+.brand-btn .brand-views{font-size:13px;color:var(--mute);transition:color .3s var(--ease)}
+.brand-btn:hover,.brand-btn:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.brand-btn:hover .brand-views{color:var(--fg)}
+.brand-btn:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:4px}
+.brand-card{--bg:#F3EFE8;--fg:#1A1A1A;--mute:#6b645b;--line:rgba(26,26,26,.15);border:0;padding:clamp(26px,4vw,44px);width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;
+  border-radius:28px;background:#F3EFE8;color:#1A1A1A;font-family:var(--sans);box-shadow:0 40px 90px -30px rgba(0,0,0,.55);text-align:left}
+.brand-card::backdrop{background:rgba(22,21,20,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.brand-card[open]{animation:bcIn .45s var(--ease)}
+.brand-card[open]::backdrop{animation:bcFade .45s var(--ease)}
+@keyframes bcIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes bcFade{from{opacity:0}}
+.bc-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
+.bc-close:hover{background:#1A1A1A;color:#F3EFE8}
+.bc-rank{margin:0;font-size:14px;color:var(--mute)}
+.bc-name{margin:6px 0 0;font-size:clamp(38px,5vw,54px);line-height:1;letter-spacing:-.01em;padding-right:40px}
+.bc-sub{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.bc-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:28px 0 0}
+.bc-stats div{border-top:1px solid var(--line);padding-top:12px}
+.bc-stats dt{font-size:13px;color:var(--mute);order:2}
+.bc-stats div{display:flex;flex-direction:column}
+.bc-stats dd{margin:0 0 4px;font-size:clamp(34px,4.4vw,44px);line-height:1}
+.bc-reels{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.bc-reels:empty{display:none}
+.bc-reels a{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bc-reels .d{color:var(--mute)}.bc-reels .v{font-weight:500}.bc-reels .e{color:var(--mute);font-size:13px}
+.bc-reels a:hover .v{text-decoration:underline;text-underline-offset:3px}
+.bc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.bc-btns .btn{min-height:46px;font-size:15px}
+@media (max-width:760px){
+  .brand-card{margin:auto auto 0;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:88dvh;padding:28px 22px calc(26px + env(safe-area-inset-bottom))}
+  @keyframes bcIn{from{transform:translateY(40px);opacity:0}}
+  .bc-reels a{grid-template-columns:70px 1fr}.bc-reels .e{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.brand-card[open],.brand-card[open]::backdrop{animation:none}}

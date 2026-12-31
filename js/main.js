@@ -367,7 +367,7 @@ const ready = () => {
   setTimeout(() => $$('.hero [data-split], .hero [data-reveal]', face).forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 120)), 250);
 };
 if (webgl) {
-  Promise.all([import('./globe.js?v=20261230s'), import('./bowl.js?v=20261230s')])
+  Promise.all([import('./globe.js?v=20261231a'), import('./bowl.js?v=20261231a')])
     .then(([g, b]) => { scenes.globe = g.createGlobe($('#globe'), { reduce }); scenes.bowl = b.createBowl($('#bowl'), { reduce }); })
     .catch((err) => console.warn('3D scenes could not start:', err))
     .finally(ready);
@@ -379,7 +379,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((g) => {
   if (!g) return;
   // top brands
-  $('#brandList').innerHTML = (g.brands || []).slice(0, 20).map((b) => `<li>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)}</li>`).join('');
+  const brands = (g.brands || []).slice(0, 20);
+  $('#brandList').innerHTML = brands.map((b, i) => `<li><button class="brand-btn" type="button" data-i="${i}" aria-haspopup="dialog">${esc(b.name)}<span class="brand-views">${esc(b.views)}</span></button></li>`).join('');
+  $('#brandList').addEventListener('click', (e) => { const btn = e.target.closest('.brand-btn'); if (btn) openBrand(brands[+btn.dataset.i], +btn.dataset.i, btn); });
   // faint wall of covers: 7 columns, each doubled so the drift loops seamlessly
   const thumbs = (g.places || []).filter((p) => p.thumb).slice(0, 49).map((p) => p.thumb);
   if (thumbs.length >= 14) {
@@ -417,3 +419,31 @@ fetch('data/guide.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : nu
   }
   draw();
 }).catch(() => {});
+
+// ---------- brand engagement card: opens from the top-20 list on the Food Asylum side ----------
+const card = document.getElementById('brandCard');
+let cardFrom = null;
+const fmt = (n) => (n >= 1e4 ? short(n) : Number(n || 0).toLocaleString('en-IN'));
+const monthYear = (d) => { const t = new Date(d); return isNaN(t) ? d : t.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }); };
+function openBrand(b, i, from) {
+  const s = b.stats; if (!s) { window.open(b.url, '_blank', 'noopener'); return; }
+  cardFrom = from;
+  const n = s.reels, list = s.list || [];
+  const first = list.length ? monthYear(list[list.length - 1].date) : '', last = list.length ? monthYear(list[0].date) : '';
+  $('#bcRank').textContent = `#${i + 1} of the top 20`;
+  $('#bcName').textContent = b.name;
+  $('#bcSub').textContent = n === 1 ? `1 reel, ${last}` : `${n} reels, ${first === last ? last : `${first} to ${last}`}`;
+  const stat = (v, l) => `<div><dt>${l}</dt><dd class="serif">${v}</dd></div>`;
+  const er = s.likesHidden || !s.views ? '' : (((s.likes + s.comments) / s.views) * 100).toFixed(1) + '%';
+  $('#bcStats').innerHTML = stat(fmt(s.views), 'views') + stat(s.likesHidden ? 'Hidden' : fmt(s.likes), 'likes') + stat(fmt(s.comments), s.comments === 1 ? 'comment' : 'comments') +
+    (n > 1 ? stat(fmt(Math.round(s.views / n)), 'average per reel') : er ? stat(er, 'engagement (likes and comments per view)') : '');
+  $('#bcReels').innerHTML = n > 1 ? list.map((r) => `<li><a href="https://www.instagram.com/reel/${esc(r.id)}/" target="_blank" rel="noopener"><span class="d">${esc(monthYear(r.date))}</span><span class="v">${fmt(r.views)} views</span><span class="e">${fmt(r.likes)} likes, ${r.comments} ${r.comments === 1 ? 'comment' : 'comments'}</span></a></li>`).join('') : '';
+  const top = `https://www.instagram.com/reel/${s.top.id}/`;
+  const profile = /instagram\.com\/(?!reel\/)[^/]+\/?$/.test(b.url) ? b.url : '';
+  $('#bcBtns').innerHTML = `<a class="btn char" href="${esc(top)}" target="_blank" rel="noopener">${n > 1 ? 'Watch the top reel' : 'Watch the reel'}</a>` + (profile ? `<a class="btn line" href="${esc(profile)}" target="_blank" rel="noopener">${esc(b.name)} on Instagram</a>` : '');
+  card.showModal();
+  card.querySelector('.bc-close').focus();
+}
+card.querySelector('.bc-close').addEventListener('click', () => card.close());
+card.addEventListener('click', (e) => { if (e.target === card) card.close(); });   // click outside the panel
+card.addEventListener('close', () => { if (cardFrom) cardFrom.focus(); });

@@ -12,103 +12,616 @@
  "brands": [
   {
    "name": "Biryani Bandhan",
-   "url": "https://www.instagram.com/299/",
-   "views": "4.2M"
+   "url": "https://www.instagram.com/reel/C6v6So_IhlT/",
+   "views": "4.2M",
+   "stats": {
+    "reels": 1,
+    "views": 4200000,
+    "likes": 136000,
+    "comments": 198,
+    "top": {
+     "id": "C6v6So_IhlT",
+     "views": 4200000,
+     "date": "May 9, 2024"
+    },
+    "list": [
+     {
+      "id": "C6v6So_IhlT",
+      "views": 4200000,
+      "likes": 136000,
+      "comments": 198,
+      "date": "May 9, 2024"
+     }
+    ]
+   }
   },
   {
    "name": "Ganbeii Microbrewery",
    "url": "https://www.instagram.com/ganbeii.blr/",
-   "views": "1.6M"
+   "views": "1.6M",
+   "stats": {
+    "reels": 1,
+    "views": 1600000,
+    "likes": 93,
+    "comments": 1,
+    "top": {
+     "id": "DEK0mZmS3Hx",
+     "views": 1600000,
+     "date": "December 29, 2024"
+    },
+    "list": [
+     {
+      "id": "DEK0mZmS3Hx",
+      "views": 1600000,
+      "likes": 93,
+      "comments": 1,
+      "date": "December 29, 2024"
+     }
+    ],
+    "likesHidden": true
+   }
   },
   {
    "name": "Pizza Hut India",
    "url": "https://www.instagram.com/pizzahut_india/",
-   "views": "925K"
+   "views": "925K",
+   "stats": {
+    "reels": 4,
+    "views": 925300,
+    "likes": 3379,
+    "comments": 21,
+    "top": {
+     "id": "DZyFx5MyohR",
+     "views": 444000,
+     "date": "June 19, 2026"
+    },
+    "list": [
+     {
+      "id": "Det_eNpSKMZ",
+      "views": 214000,
+      "likes": 1082,
+      "comments": 2,
+      "date": "October 20, 2026"
+     },
+     {
+      "id": "DcjAFXZyywv",
+      "views": 178000,
+      "likes": 886,
+      "comments": 12,
+      "date": "August 27, 2026"
+     },
+     {
+      "id": "DZyFx5MyohR",
+      "views": 444000,
+      "likes": 1345,
+      "comments": 6,
+      "date": "June 19, 2026"
+     },
+     {
+      "id": "DEF6nM8SwPs",
+      "views": 89300,
+      "likes": 66,
+      "comments": 1,
+      "date": "December 27, 2024"
+     }
+    ]
+   }
   },
   {
    "name": "KFC",
    "url": "https://www.instagram.com/reel/DY5Sx3eS_nD/",
-   "views": "551K"
+   "views": "551K",
+   "stats": {
+    "reels": 3,
+    "views": 550900,
+    "likes": 3904,
+    "comments": 1,
+    "top": {
+     "id": "DY5Sx3eS_nD",
+     "views": 461000,
+     "date": "May 28, 2026"
+    },
+    "list": [
+     {
+      "id": "DY5Sx3eS_nD",
+      "views": 461000,
+      "likes": 3118,
+      "comments": 0,
+      "date": "May 28, 2026"
+     },
+     {
+      "id": "C6a03e3owbn",
+      "views": 61600,
+      "likes": 550,
+      "comments": 0,
+      "date": "May 1, 2024"
+     },
+     {
+      "id": "Cv8-9LmIb0F",
+      "views": 28300,
+      "likes": 236,
+      "comments": 1,
+      "date": "August 14, 2023"
+     }
+    ]
+   }
   },
   {
    "name": "Zaatar",
    "url": "https://www.instagram.com/reel/DZPhxi4ygxH/",
-   "views": "490K"
+   "views": "490K",
+   "stats": {
+    "reels": 1,
+    "views": 490000,
+    "likes": 6102,
+    "comments": 43,
+    "top": {
+     "id": "DZPhxi4ygxH",
+     "views": 490000,
+     "date": "June 6, 2026"
+    },
+    "list": [
+     {
+      "id": "DZPhxi4ygxH",
+      "views": 490000,
+      "likes": 6102,
+      "comments": 43,
+      "date": "June 6, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "The Chocolate Room Whitefield",
    "url": "https://www.instagram.com/thechocolateroomwhitefield/",
-   "views": "485K"
+   "views": "485K",
+   "stats": {
+    "reels": 1,
+    "views": 485000,
+    "likes": 219,
+    "comments": 1,
+    "top": {
+     "id": "DC6ukTLtHSS",
+     "views": 485000,
+     "date": "November 28, 2024"
+    },
+    "list": [
+     {
+      "id": "DC6ukTLtHSS",
+      "views": 485000,
+      "likes": 219,
+      "comments": 1,
+      "date": "November 28, 2024"
+     }
+    ]
+   }
   },
   {
    "name": "Forum South Bengaluru",
    "url": "https://www.instagram.com/forumsouthbengaluru/",
-   "views": "446K"
+   "views": "446K",
+   "stats": {
+    "reels": 1,
+    "views": 446000,
+    "likes": 1150,
+    "comments": 2,
+    "top": {
+     "id": "DRUiUPRDVNt",
+     "views": 446000,
+     "date": "November 21, 2025"
+    },
+    "list": [
+     {
+      "id": "DRUiUPRDVNt",
+      "views": 446000,
+      "likes": 1150,
+      "comments": 2,
+      "date": "November 21, 2025"
+     }
+    ]
+   }
   },
   {
    "name": "Kebshack",
    "url": "https://www.instagram.com/kebshack/",
-   "views": "424K"
+   "views": "424K",
+   "stats": {
+    "reels": 1,
+    "views": 424000,
+    "likes": 2400,
+    "comments": 16,
+    "top": {
+     "id": "DfQGuxLysTR",
+     "views": 424000,
+     "date": "November 2, 2026"
+    },
+    "list": [
+     {
+      "id": "DfQGuxLysTR",
+      "views": 424000,
+      "likes": 2400,
+      "comments": 16,
+      "date": "November 2, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "Ownly",
    "url": "https://www.instagram.com/ownlyfoodapp/",
-   "views": "409K"
+   "views": "409K",
+   "stats": {
+    "reels": 3,
+    "views": 409200,
+    "likes": 1402,
+    "comments": 23,
+    "top": {
+     "id": "DguyV6MzN4t",
+     "views": 192000,
+     "date": "December 9, 2026"
+    },
+    "list": [
+     {
+      "id": "Dgz6FMvSCvz",
+      "views": 92200,
+      "likes": 370,
+      "comments": 6,
+      "date": "December 11, 2026"
+     },
+     {
+      "id": "DguyV6MzN4t",
+      "views": 192000,
+      "likes": 460,
+      "comments": 13,
+      "date": "December 9, 2026"
+     },
+     {
+      "id": "DcTfDwryAGL",
+      "views": 125000,
+      "likes": 572,
+      "comments": 4,
+      "date": "August 21, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "Vee Desi",
    "url": "https://www.instagram.com/veedesi_official/",
-   "views": "380K"
+   "views": "380K",
+   "stats": {
+    "reels": 1,
+    "views": 380000,
+    "likes": 1630,
+    "comments": 0,
+    "top": {
+     "id": "CoKAUpHKpMI",
+     "views": 380000,
+     "date": "February 2, 2023"
+    },
+    "list": [
+     {
+      "id": "CoKAUpHKpMI",
+      "views": 380000,
+      "likes": 1630,
+      "comments": 0,
+      "date": "February 2, 2023"
+     }
+    ]
+   }
   },
   {
    "name": "Popeyes India",
    "url": "https://www.instagram.com/popeyes_india/",
-   "views": "373K"
+   "views": "373K",
+   "stats": {
+    "reels": 3,
+    "views": 372900,
+    "likes": 1714,
+    "comments": 21,
+    "top": {
+     "id": "DdeBR54S7G4",
+     "views": 214000,
+     "date": "September 19, 2026"
+    },
+    "list": [
+     {
+      "id": "DdeBR54S7G4",
+      "views": 214000,
+      "likes": 1028,
+      "comments": 18,
+      "date": "September 19, 2026"
+     },
+     {
+      "id": "DWwVWoBkhEv",
+      "views": 103000,
+      "likes": 502,
+      "comments": 2,
+      "date": "April 5, 2026"
+     },
+     {
+      "id": "Cm9EwWSoRqd",
+      "views": 55900,
+      "likes": 184,
+      "comments": 1,
+      "date": "January 3, 2023"
+     }
+    ]
+   }
   },
   {
    "name": "Uncle Peter's Pancakes",
    "url": "https://www.instagram.com/unclepeterspancakes/",
-   "views": "368K"
+   "views": "368K",
+   "stats": {
+    "reels": 2,
+    "views": 368000,
+    "likes": 1784,
+    "comments": 20,
+    "top": {
+     "id": "DeCrzyASHKv",
+     "views": 195000,
+     "date": "October 3, 2026"
+    },
+    "list": [
+     {
+      "id": "DeCrzyASHKv",
+      "views": 195000,
+      "likes": 947,
+      "comments": 10,
+      "date": "October 3, 2026"
+     },
+     {
+      "id": "DbBPzrsSyG2",
+      "views": 173000,
+      "likes": 837,
+      "comments": 10,
+      "date": "July 20, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "La Pino'z Pizza",
    "url": "https://www.instagram.com/lapinozpizzaindia/",
-   "views": "362K"
+   "views": "362K",
+   "stats": {
+    "reels": 3,
+    "views": 361900,
+    "likes": 1031,
+    "comments": 10,
+    "top": {
+     "id": "DUdqvknDYwN",
+     "views": 216000,
+     "date": "February 7, 2026"
+    },
+    "list": [
+     {
+      "id": "DUdqvknDYwN",
+      "views": 216000,
+      "likes": 287,
+      "comments": 2,
+      "date": "February 7, 2026"
+     },
+     {
+      "id": "DR-PUBEjVrk",
+      "views": 111000,
+      "likes": 316,
+      "comments": 4,
+      "date": "December 7, 2025"
+     },
+     {
+      "id": "DAK-hq6I95g",
+      "views": 34900,
+      "likes": 428,
+      "comments": 4,
+      "date": "September 21, 2024"
+     }
+    ]
+   }
   },
   {
    "name": "Subway India",
    "url": "https://www.instagram.com/subway_india/",
-   "views": "356K"
+   "views": "356K",
+   "stats": {
+    "reels": 3,
+    "views": 355800,
+    "likes": 1475,
+    "comments": 4,
+    "top": {
+     "id": "DYjx0AAS6x4",
+     "views": 181000,
+     "date": "May 20, 2026"
+    },
+    "list": [
+     {
+      "id": "DYjx0AAS6x4",
+      "views": 181000,
+      "likes": 614,
+      "comments": 0,
+      "date": "May 20, 2026"
+     },
+     {
+      "id": "DWliYrfEvpo",
+      "views": 97500,
+      "likes": 481,
+      "comments": 2,
+      "date": "April 1, 2026"
+     },
+     {
+      "id": "DWRSy8gEl9E",
+      "views": 77300,
+      "likes": 380,
+      "comments": 2,
+      "date": "March 24, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "Chinese Wok",
    "url": "https://www.instagram.com/reel/DSW_CVZjVW1/",
-   "views": "349K"
+   "views": "349K",
+   "stats": {
+    "reels": 2,
+    "views": 349000,
+    "likes": 1298,
+    "comments": 10,
+    "top": {
+     "id": "DSW_CVZjVW1",
+     "views": 178000,
+     "date": "December 17, 2025"
+    },
+    "list": [
+     {
+      "id": "DfcXzImyZcr",
+      "views": 171000,
+      "likes": 702,
+      "comments": 8,
+      "date": "November 7, 2026"
+     },
+     {
+      "id": "DSW_CVZjVW1",
+      "views": 178000,
+      "likes": 596,
+      "comments": 2,
+      "date": "December 17, 2025"
+     }
+    ]
+   }
   },
   {
    "name": "Fresh Catch",
    "url": "https://www.instagram.com/freshcatchseafoodrestaurants/",
-   "views": "319K"
+   "views": "319K",
+   "stats": {
+    "reels": 1,
+    "views": 319000,
+    "likes": 1448,
+    "comments": 17,
+    "top": {
+     "id": "Daj3vN-yNLa",
+     "views": 319000,
+     "date": "July 8, 2026"
+    },
+    "list": [
+     {
+      "id": "Daj3vN-yNLa",
+      "views": 319000,
+      "likes": 1448,
+      "comments": 17,
+      "date": "July 8, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "Churrolto",
    "url": "https://www.instagram.com/churrolto/",
-   "views": "310K"
+   "views": "310K",
+   "stats": {
+    "reels": 2,
+    "views": 310000,
+    "likes": 1156,
+    "comments": 26,
+    "top": {
+     "id": "DGTGk--t5Vx",
+     "views": 209000,
+     "date": "February 20, 2025"
+    },
+    "list": [
+     {
+      "id": "DGTGk--t5Vx",
+      "views": 209000,
+      "likes": 681,
+      "comments": 21,
+      "date": "February 20, 2025"
+     },
+     {
+      "id": "DF3GzuNSSyP",
+      "views": 101000,
+      "likes": 475,
+      "comments": 5,
+      "date": "February 9, 2025"
+     }
+    ]
+   }
   },
   {
    "name": "1947 Malleshwaram",
    "url": "https://www.instagram.com/1947restaurant_m/",
-   "views": "306K"
+   "views": "306K",
+   "stats": {
+    "reels": 1,
+    "views": 306000,
+    "likes": 3458,
+    "comments": 14,
+    "top": {
+     "id": "DQv6P0iDWd_",
+     "views": 306000,
+     "date": "November 7, 2025"
+    },
+    "list": [
+     {
+      "id": "DQv6P0iDWd_",
+      "views": 306000,
+      "likes": 3458,
+      "comments": 14,
+      "date": "November 7, 2025"
+     }
+    ]
+   }
   },
   {
    "name": "Quarter House",
    "url": "https://www.instagram.com/quarterhouseblr/",
-   "views": "303K"
+   "views": "303K",
+   "stats": {
+    "reels": 1,
+    "views": 303000,
+    "likes": 975,
+    "comments": 1,
+    "top": {
+     "id": "DVbOWXkjRgi",
+     "views": 303000,
+     "date": "March 3, 2026"
+    },
+    "list": [
+     {
+      "id": "DVbOWXkjRgi",
+      "views": 303000,
+      "likes": 975,
+      "comments": 1,
+      "date": "March 3, 2026"
+     }
+    ]
+   }
   },
   {
    "name": "Tea Villa Cafe",
    "url": "https://www.instagram.com/teavillacafejayanagar/",
-   "views": "303K"
+   "views": "303K",
+   "stats": {
+    "reels": 1,
+    "views": 303000,
+    "likes": 1000,
+    "comments": 3,
+    "top": {
+     "id": "DS3MG3ek0ro",
+     "views": 303000,
+     "date": "December 29, 2025"
+    },
+    "list": [
+     {
+      "id": "DS3MG3ek0ro",
+      "views": 303000,
+      "likes": 1000,
+      "comments": 3,
+      "date": "December 29, 2025"
+     }
+    ]
+   }
   }
  ],
  "places": [
